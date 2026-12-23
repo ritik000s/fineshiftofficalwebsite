@@ -1,0 +1,78 @@
+---
+import { sampleXray } from '../data/site';
+const GOOD = 120; // own good level in the invented sample
+---
+
+<section id="x-ray" style="background: var(--accent); color: #ffffff">
+  <div class="two sec" style="max-width: 1160px; margin: 0 auto; padding: 84px 20px">
+    <div>
+      <h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.06; font-weight: 600; letter-spacing: -0.02em">
+        Start with one page of your own numbers
+      </h2>
+      <p style="margin: 18px 0 28px; font-size: 19px">
+        We use only what your company has already published. A person makes the page, and a second person checks it.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <a
+          href="#x-ray"
+          style="background: #ffffff; color: #0f2322; padding: 14px 22px; font-weight: 600; text-decoration: none; border-radius: 6px"
+        >
+          Get your company's Cash X-ray
+        </a>
+        <a
+          href="#x-ray"
+          style="border: 1px solid #ffffff; color: #ffffff; padding: 13px 22px; font-weight: 600; text-decoration: none; border-radius: 6px"
+        >
+          Talk to us for 20 minutes
+        </a>
+      </div>
+    </div>
+    <figure data-rv style="margin: 0">
+      <div style="background: #ffffff; color: #0f2322; border-radius: 4px; padding: 26px; box-shadow: 14px 14px 0 rgba(0,0,0,0.18)">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px">
+          <strong style="font-size: 21px">Cash X-ray</strong>
+          <span>Days of sales stuck</span>
+        </div>
+        <div
+          role="img"
+          aria-label="Sample chart: days stuck rise from 118 in FY17 to 156 in FY26, against an own good level of 120"
+          style="position: relative; display: flex; align-items: end; gap: 6px; height: 190px; margin-top: 18px"
+        >
+          {sampleXray.map((days) => (
+            <div style="flex: 1; min-width: 0">
+              <div style="text-align: center; font-size: 13px; font-weight: 600">{days}</div>
+              <div
+                style={`height: ${Math.max(0, days - GOOD)}px; background: #ffb21a; border-radius: 3px 3px 0 0`}
+              ></div>
+              <div style={`height: ${Math.min(days, GOOD)}px; background: #0a6660`}></div>
+            </div>
+          ))}
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; margin-top: 6px">
+          <span>FY17</span>
+          <span>FY26</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #c4d4d2; font-size: 15px; line-height: 1.35">
+          <div>
+            <strong style="font-size: 25px">120</strong>
+            <br />
+            own good level
+          </div>
+          <div>
+            <strong style="font-size: 25px">36 days</strong>
+            <br />
+            gap today
+          </div>
+          <div>
+            <strong style="font-size: 25px">₹99 Cr</strong>
+            <br />
+            on ₹1,000 Cr sales
+          </div>
+        </div>
+      </div>
+      <figcaption style="margin-top: 24px; font-size: 14px">
+        Illustration. The figures are invented to show the layout.
+      </figcaption>
+    </figure>
+  </div>
+</section>

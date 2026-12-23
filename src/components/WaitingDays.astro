@@ -1,0 +1,35 @@
+---
+import { facts } from '../data/site';
+---
+
+<section style="position: relative; margin-top: -1px; background: #053537; color: #ffffff">
+  <div style="max-width: 1160px; margin: 0 auto; padding: 24px 20px 72px">
+    <div class="wait">
+      <div data-rv style="border-top: 6px solid #ffb21a; padding-top: 12px">
+        <strong
+          data-count
+          style="font-size: clamp(44px, 6vw, 76px); line-height: 1; letter-spacing: -0.03em; font-weight: 600"
+        >
+          {facts.stockDays.value}
+        </strong>
+        <br />
+        wait as stock, from order to dispatch
+      </div>
+      <div data-rv style="border-top: 6px solid #cfe04a; padding-top: 12px">
+        <strong
+          data-count
+          style="font-size: clamp(44px, 6vw, 76px); line-height: 1; letter-spacing: -0.03em; font-weight: 600"
+        >
+          {facts.dueDays.value}
+        </strong>
+        <br />
+        wait as unpaid bills
+      </div>
+    </div>
+    <p style="margin: 22px 0 0; font-size: 14px; max-width: 900px; color: #b9d3d0">
+      Days of sales at the middle company of 37 listed makers that build to order, before about 54 days of supplier
+      credit. Each figure is a median, so they do not add up exactly. Source: Fineshift analysis of published annual
+      accounts, FY17–FY26.{!facts.stockDays.approved && ' [Verify before launch]'}
+    </p>
+  </div>
+</section>

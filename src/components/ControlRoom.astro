@@ -1,0 +1,101 @@
+---
+import { orders, tabs } from '../data/site';
+---
+
+<section id="order-to-cash" class="sec" style="max-width: 1160px; margin: 0 auto; padding: 88px 20px">
+  <div class="two">
+    <div>
+      <h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em">
+        Your ERP records. It does not chase. We do.
+      </h2>
+      <div
+        role="group"
+        aria-label="What the Control Room does"
+        class="tabs"
+        style="display: grid; gap: 8px; margin-top: 28px"
+      >
+        {tabs.map((tab, i) => (
+          <button type="button" class="tab" data-title={tab.title} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span style="display: block; font-size: 23px; font-weight: 600">{tab.name}</span>
+            <span class="tabtext" style="display: block">
+              {tab.text}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+    <figure data-rv style="margin: 0">
+      <div style="background: #053537; border-radius: 12px; padding: 14px">
+        <div style="color: #ffffff; padding: 2px 6px 12px; font-size: 15px; font-weight: 600" id="screen-title">
+          {tabs[0]!.title}
+        </div>
+        <div style="background: #ffffff; border-radius: 6px; padding: 20px; min-height: 348px; box-sizing: border-box">
+          <div data-panel>
+            <div style="display: grid; gap: 16px">
+              {orders.map((order) => (
+                <div>
+                  <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px">
+                    <strong>{order.id}</strong>
+                    <span style={`color: ${order.stuck ? '#8a5200' : '#0a6660'}; font-weight: 600`}>{order.note}</span>
+                  </div>
+                  <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin-top: 6px">
+                    {Array.from({ length: 8 }).map((_, i) => (
+                      <div
+                        style={`height: 18px; border-radius: 3px; background: ${i < order.at - 1 ? '#0a6660' : i > order.at - 1 ? '#dbe7e5' : order.stuck ? '#ffb21a' : '#8fb31e'}`}
+                      ></div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div data-panel hidden>
+            <div>
+              <div style="font-weight: 600">Order 2217: inspection not booked</div>
+              <div style="margin-top: 14px; background: #e6f1f0; border-radius: 10px; padding: 16px">
+                To: the customer's quality team
+                <br />
+                <br />
+                Order 2217 is ready for inspection from Thursday. Please confirm a date, so that dispatch stays on
+                Friday.
+              </div>
+              <div style="margin-top: 10px; font-size: 15px" id="draft-note" aria-live="polite">
+                Drafted by the helper. Waiting for your approval.
+              </div>
+              <button
+                type="button"
+                id="approve"
+                style="margin-top: 16px; border: 0; border-radius: 6px; background: #0a6660; color: #ffffff; padding: 12px 20px; font-weight: 600"
+              >
+                Approve and send
+              </button>
+            </div>
+          </div>
+          <div data-panel hidden>
+            <div>
+              <div style="font-size: 21px; font-weight: 600">Three orders need you today</div>
+              <div style="border-top: 1px solid #c4d4d2; margin-top: 14px; padding: 12px 0">
+                <strong>2217</strong> Inspection is not booked
+                <br />
+                <span style="color: #0a6660; font-weight: 600">Approve the request</span>
+              </div>
+              <div style="border-top: 1px solid #c4d4d2; padding: 12px 0">
+                <strong>2198</strong> Drawing has waited nine days
+                <br />
+                <span style="color: #0a6660; font-weight: 600">Approve the reminder</span>
+              </div>
+              <div style="border-top: 1px solid #c4d4d2; padding: 12px 0">
+                <strong>2164</strong> Goods left, no invoice yet
+                <br />
+                <span style="color: #0a6660; font-weight: 600">Send to billing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption style="margin-top: 10px; font-size: 14px; color: #47605e">
+        Illustration. The orders are invented.
+      </figcaption>
+    </figure>
+  </div>
+</section>

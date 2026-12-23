@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Desks from '../components/Desks.astro';
+import WaitingDays from '../components/WaitingDays.astro';
+import ControlRoom from '../components/ControlRoom.astro';
+import Calculator from '../components/Calculator.astro';
+import Steps from '../components/Steps.astro';
+import Security from '../components/Security.astro';
+import Numbers from '../components/Numbers.astro';
+import About from '../components/About.astro';
+import CashXray from '../components/CashXray.astro';
+import Footer from '../components/Footer.astro';
+import ContactBar from '../components/ContactBar.astro';
+---
+
+<Base
+  title="Fineshift | Order to cash for manufacturers in India"
+  description="Fineshift follows every order from booking to payment for Indian manufacturers that build to order, on top of the ERP they already run."
+>
+  <div id="top"></div>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Desks />
+    <WaitingDays />
+    <ControlRoom />
+    <Calculator />
+    <Steps />
+    <Security />
+    <Numbers />
+    <About />
+    <CashXray />
+  </main>
+  <Footer />
+  <ContactBar />
+</Base>
+
+<script>
+  import '../scripts/widgets';
+  import '../scripts/motion';
+</script>

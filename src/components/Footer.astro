@@ -1,0 +1,42 @@
+---
+import { company } from '../data/site';
+---
+
+<footer style="background: #0f2322; color: #cbdcda; font-size: 15px; overflow: hidden">
+  <div style="max-width: 1160px; margin: 0 auto; padding: 64px 20px 0">
+    <img
+      src="/fineshift-logo-dark.png"
+      alt="Fineshift"
+      width="569"
+      height="131"
+      loading="lazy"
+      style="display: block; width: 100%; max-width: 480px; height: auto"
+    />
+  </div>
+  <div style="max-width: 1160px; margin: 0 auto; padding: 52px 20px 110px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 56px">
+    <div>
+      Fineshift Software is an AI services company that helps Indian manufacturers that build to order get from order to
+      cash in fewer days, on top of the ERP they already run.
+    </div>
+    <div>
+      <strong style="color: #ffffff">Fineshift Software Private Limited</strong>
+      <br />
+      {company.registeredOffice || '[Registered office]'}
+      <br />
+      {company.cin || '[CIN, as per the MCA record]'}
+      <br />
+      {company.grievanceContact || '[Contact person for queries and grievances]'}
+    </div>
+    <div id="contact">
+      {company.phone || '[Phone]'}
+      <br />
+      {company.whatsapp || '[WhatsApp]'}
+      <br />
+      {company.email || '[Role email address]'}
+      <br />
+      Privacy, Terms, Cookies
+      <br />
+      Last updated: {company.lastUpdated || '[date]'}
+    </div>
+  </div>
+</footer>

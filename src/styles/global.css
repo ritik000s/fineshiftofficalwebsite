@@ -1,0 +1,273 @@
+/* Theme */
+:root {
+  --accent: #c4146d;
+  --deep: #053537;
+  --header: 83px;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header);
+}
+body {
+  margin: 0;
+  font-family: 'Archivo Variable', Arial, sans-serif;
+  color: #0f2322;
+  background: #fff;
+  font-size: 17px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+[hidden] {
+  display: none !important;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 9;
+  background: #fff;
+  padding: 12px 18px;
+}
+.skip:focus {
+  left: 8px;
+  top: 8px;
+}
+a {
+  color: #0f2322;
+}
+a:hover {
+  color: #a80f58;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffb21a;
+  outline-offset: 3px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.desks {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+.wait {
+  display: grid;
+  grid-template-columns: 92fr 107fr;
+  gap: 24px 8px;
+}
+.menu {
+  display: none;
+}
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 48px 72px;
+  align-items: center;
+}
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr) 56px minmax(0, 1fr);
+  align-items: center;
+}
+@media (max-width: 820px) {
+  :root {
+    --header: 65px;
+  }
+  .desks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .wait,
+  .two,
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flow svg {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+  .sec {
+    padding-top: 38px !important;
+    padding-bottom: 38px !important;
+  }
+  .steps li > div:first-child {
+    height: auto !important;
+  }
+  .two {
+    gap: 32px;
+  }
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 32px 20px !important;
+  }
+  .tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .tabs button {
+    padding: 12px !important;
+    text-align: center !important;
+  }
+  .tabtext {
+    display: none !important;
+  }
+  .logo {
+    height: 44px !important;
+  }
+  .topcta {
+    display: none;
+  }
+  .barcta {
+    display: flex !important;
+  }
+  .menu {
+    display: block;
+  }
+  .nav {
+    display: none !important;
+  }
+  .nav.open {
+    display: grid !important;
+    width: 100%;
+  }
+}
+
+/* Interactive states */
+.desk {
+  border: 0;
+  border-radius: 8px;
+  padding: 14px 4px 12px;
+  text-align: center;
+  background: #0d4a4b;
+  color: #fff;
+  transition: background 0.25s;
+}
+.desk .tint {
+  fill: #a8700a;
+}
+.desk.money .tint {
+  fill: #64802b;
+}
+.desk[aria-pressed='true'] {
+  background: #fff;
+  color: #0f2322;
+}
+.desk[aria-pressed='true'] .tint {
+  fill: #ffb21a;
+}
+.desk.money[aria-pressed='true'] .tint {
+  fill: #cfe04a;
+}
+.tab {
+  text-align: left;
+  border: 0;
+  border-radius: 8px;
+  padding: 16px 20px;
+  background: #eef4f3;
+}
+.tab[aria-pressed='true'] {
+  background: #cfe04a;
+}
+.day {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: #e39a00;
+}
+.day.on {
+  background: #053537;
+}
+
+/* Still layout: no JavaScript, or the visitor prefers reduced motion */
+.layer {
+  position: absolute;
+  inset: 0;
+}
+.hero {
+  min-height: 680px;
+}
+.story-pin {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 20px 72px;
+  box-sizing: border-box;
+}
+.phrase {
+  margin: 0;
+  padding: 6px 0;
+  font-size: clamp(36px, 6vw, 84px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.phrase.last {
+  color: #cfe04a;
+}
+.desk-pin {
+  padding: 24px 0;
+}
+
+/* Scroll layout: src/scripts/motion.ts adds .live to <html> */
+.live .layer {
+  position: sticky;
+  inset: auto;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+}
+.live .hero {
+  min-height: calc(100svh - var(--header));
+}
+.live .story {
+  height: 500svh;
+}
+.live .story-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  max-width: none;
+  padding: 0;
+}
+.live .phrase {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: var(--header) 20px 0;
+}
+.live .desk-story {
+  height: 360svh;
+}
+.live .desk-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  box-sizing: border-box;
+  padding: var(--header) 0 0;
+  display: flex;
+  align-items: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .desk {
+    transition: none;
+  }
+}
+
+/* Short phones: keep the desk details clear of the floating contact bar */
+@media (max-width: 820px) and (max-height: 720px) {
+  .desk {
+    padding: 6px 4px;
+  }
+  .desk svg {
+    max-width: 52px !important;
+    margin-bottom: 2px !important;
+  }
+  .live .desk-pin {
+    align-items: flex-start;
+  }
+}

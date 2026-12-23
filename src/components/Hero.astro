@@ -1,0 +1,55 @@
+---
+import { story } from '../data/site';
+---
+
+<div data-stage style="position: relative; background: #053537; color: #ffffff">
+  <div aria-hidden="true" class="layer">
+    <canvas id="orders-canvas" style="display: block; width: 100%; height: 100%"></canvas>
+  </div>
+  <section class="hero" style="position: relative; box-sizing: border-box; display: flex; align-items: center">
+    <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 56px 20px 96px; box-sizing: border-box">
+      <h1 style="margin: 0; max-width: 720px; font-size: clamp(38px, 5.4vw, 72px); line-height: 1.03; font-weight: 600; letter-spacing: -0.025em">
+        Your orders are booked. Your cash is waiting.
+      </h1>
+      <p style="margin: 22px 0 0; max-width: 540px; font-size: 20px; color: #d6e8e6">
+        We find where it waits, and keep it moving. For manufacturers that build to order, on top of the ERP you already
+        run.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px">
+        <a
+          href="#x-ray"
+          style="background: var(--accent); color: #ffffff; padding: 14px 22px; font-weight: 600; text-decoration: none; border-radius: 6px"
+        >
+          Get your company's Cash X-ray
+        </a>
+        <a
+          href="#x-ray"
+          style="border: 1px solid #ffffff; background: #053537; color: #ffffff; padding: 13px 22px; font-weight: 600; text-decoration: none; border-radius: 6px"
+        >
+          Talk to us for 20 minutes
+        </a>
+      </div>
+      <p style="margin: 34px 0 0; font-size: 15px; color: #d6e8e6; display: flex; flex-wrap: wrap; gap: 6px 20px">
+        <span>
+          <span style="color: #ffb21a">&#9632;</span> Order stuck
+        </span>
+        <span>
+          <span style="color: #cfe04a">&#9632;</span> Helper got it moving
+        </span>
+      </p>
+    </div>
+  </section>
+  <section data-story class="story" aria-label="Why cash waits">
+    <div class="story-pin">
+      {story.map((line, i) => (
+        <p data-phrase class:list={['phrase', { last: i === story.length - 1 }]}>
+          <span style="display: block; max-width: 1000px; text-wrap: balance">
+            {line.split(' ').map((word) => (
+              <span data-w>{word + ' '}</span>
+            ))}
+          </span>
+        </p>
+      ))}
+    </div>
+  </section>
+</div>
