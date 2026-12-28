@@ -1,64 +1,23 @@
 ---
 import { facts, type Fact } from '../data/site';
-const verify = (fact: Fact) => (fact.approved ? '' : ' [Verify]');
+
+interface Props {
+  keys?: (keyof typeof facts)[];
+}
+const { keys = ['workingCapital', 'profitToCash', 'inspectionCalls'] } = Astro.props;
+const shown = keys.map((k) => ({ key: k, fact: facts[k] as Fact }));
 ---
 
-<section class="sec" style="max-width: 1160px; margin: 0 auto; padding: 88px 20px">
-  <h2 style="margin: 0 0 36px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em">
-    What the published numbers say
-  </h2>
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 48px">
-    <div>
-      <div aria-hidden="true" style="height: 116px; display: flex; align-items: center">
-        <div style="width: 100%; height: 44px; border-radius: 6px; overflow: hidden; background: #dbe7e5">
-          <div data-grow="X" style="transform-origin: left; width: 36.4%; height: 100%; background: #ffb21a"></div>
+<div class="facts">
+  {
+    shown.map(({ key, fact }, i) => (
+      <figure class="fact rv" style={`--d: ${i * 0.1}s`} data-fact={key}>
+        <div class="fig">{fact.value}</div>
+        <figcaption class="lbl">{fact.label}.</figcaption>
+        <div class="src">
+          Source: {fact.source}.{!fact.approved && <span> [Verify before launch]</span>}
         </div>
-      </div>
-      <div data-count style="font-size: 52px; line-height: 1; font-weight: 600; letter-spacing: -0.03em">
-        {facts.workingCapital.value}
-      </div>
-      <p style="margin: 10px 0">
-        of a year's sales are stuck in working capital at the middle company that builds to order.
-      </p>
-      <p style="margin: 0; font-size: 14px; color: #47605e">
-        Fineshift analysis of published annual accounts, FY17–FY26.{verify(facts.workingCapital)}
-      </p>
-    </div>
-    <div>
-      <div
-        aria-hidden="true"
-        style="height: 116px; display: flex; align-items: end; gap: 10px; padding-bottom: 12px; box-sizing: border-box"
-      >
-        <div style="flex: 1; height: 100px; border-radius: 6px 6px 0 0; background: #dbe7e5"></div>
-        <div
-          data-grow="Y"
-          style="transform-origin: bottom; flex: 1; height: 31px; border-radius: 6px 6px 0 0; background: #0a6660"
-        ></div>
-      </div>
-      <div data-count style="font-size: 52px; line-height: 1; font-weight: 600; letter-spacing: -0.03em">
-        {facts.profitToCash.value}
-      </div>
-      <p style="margin: 10px 0">of their operating profit became cash from operations, from FY24 to FY26.</p>
-      <p style="margin: 0; font-size: 14px; color: #47605e">
-        Fineshift analysis of published annual accounts, FY17–FY26.{verify(facts.profitToCash)}
-      </p>
-    </div>
-    <div>
-      <div
-        aria-hidden="true"
-        style="height: 116px; display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 5px; align-content: center"
-      >
-        {Array.from({ length: 75 }).map((_, i) => (
-          <div style={`height: 15px; border-radius: 8px; background: ${i < 40 ? 'var(--accent)' : '#dbe7e5'}`}></div>
-        ))}
-      </div>
-      <div data-count style="font-size: 52px; line-height: 1; font-weight: 600; letter-spacing: -0.03em">
-        {facts.inspectionCalls.value}
-      </div>
-      <p style="margin: 10px 0">results calls raised customer approval, inspection or testing.</p>
-      <p style="margin: 0; font-size: 14px; color: #47605e">
-        Fineshift keyword count from summaries of calls held July to November 2026.{verify(facts.inspectionCalls)}
-      </p>
-    </div>
-  </div>
-</section>
+      </figure>
+    ))
+  }
+</div>

@@ -1,0 +1,109 @@
+---
+import { useCases, orders } from '../data/site';
+---
+
+<section class="sec" aria-labelledby="cap-title">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">What we do</p>
+      <h2 id="cap-title">See it. Chase it. Tell each person what to do today.</h2>
+      <p>
+        One screen and one set of AI helpers that sit on top of your ERP, mail and trackers. They do not replace them.
+        The ERP keeps the record. We add the chasing.
+      </p>
+    </div>
+
+    <div class="bento">
+      <article class="card span-3 rv" data-spot>
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+        </div>
+        <h3>See every order</h3>
+        <p>Each order's stage, age and owner, on one screen. Nobody has to ask which desk it is on.</p>
+        <div class="card-visual" aria-hidden="true">
+          <div class="rail-list">
+            {orders.slice(0, 3).map((o) => (
+              <div class="order-row" style="grid-template-columns: 90px minmax(0,1fr) auto">
+                <b>{o.id}</b>
+                <div class="rail">
+                  {Array.from({ length: 8 }, (_, i) => (
+                    <i class={i + 1 < o.at ? 'done' : i + 1 === o.at ? (o.stuck ? 'here' : 'here ok') : ''} />
+                  ))}
+                </div>
+                <span class={`chip ${o.stuck ? 'warn' : 'good'}`}>{o.days ? `${o.days} days` : 'On track'}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-3 amber rv" data-spot style="--d: 0.1s">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg>
+        </div>
+        <h3>Chase what is stuck</h3>
+        <p>Helpers draft the chaser for an approval, an inspection or a payment. A person approves it before anything goes out.</p>
+        <div class="chat" data-chat aria-hidden="true">
+          <div class="bubble helper" style="--i: 0">
+            <small>Helper</small>Order 2217 needs an inspection date. Draft ready for the customer's quality team.
+          </div>
+          <div class="bubble person" style="--i: 1">
+            <small>Approved by a person</small>Send it, and copy dispatch.
+          </div>
+          <div class="bubble helper" style="--i: 2">
+            <small>Helper</small>Sent. I will check again tomorrow morning.
+          </div>
+        </div>
+        <p class="illus">Illustration.</p>
+      </article>
+
+      <article class="card span-2 lime rv" data-spot style="--d: 0.05s">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z" /><path d="M8 9h8M8 12h5" /></svg>
+        </div>
+        <h3>Tell each person</h3>
+        <p>A brief for each role: what needs a decision today, not thirty things to read.</p>
+      </article>
+
+      <article class="card span-2 magenta rv" data-spot style="--d: 0.1s">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+        </div>
+        <h3>Runs where your data lives</h3>
+        <p>Your network or your own cloud account. Read-only first. Anything written back needs your person's approval.</p>
+      </article>
+
+      <article class="card span-2 rv" data-spot style="--d: 0.15s">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h14M4 18h8" /><circle cx="18" cy="6" r="2" /><circle cx="20" cy="18" r="2" /></svg>
+        </div>
+        <h3>Three questions per process</h3>
+        <p>What stops being typed? What stops being chased? Who gets told what, and when?</p>
+      </article>
+
+      <article class="card span-6 rv" data-spot style="--d: 0.2s">
+        <div class="grid-2" style="gap: 40px; align-items: start">
+          <div>
+            <div class="ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg>
+            </div>
+            <h3>Thirteen use cases. We start with the two or three that hurt you.</h3>
+            <p>We never show all thirteen at once. The first conversation finds the ones that hurt your company most.</p>
+          </div>
+          <div class="usecases">
+            {Object.entries(useCases).map(([group, items]) => (
+              <div>
+                <h4>{group}</h4>
+                <ul>
+                  {items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

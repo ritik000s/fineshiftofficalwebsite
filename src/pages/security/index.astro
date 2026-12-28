@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SafeByDesign from '../../components/SafeByDesign.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { alwaysRules, neverRules } from '../../data/site';
+
+const crumbs = [{ name: 'Security and data', path: '/security/' }];
+---
+
+<!-- DRAFT: needs review. Every line on this page is a promise to a customer. Amit and the delivery lead confirm each one before publishing. -->
+<Base
+  title="Security and data | Fineshift"
+  description="Your data stays inside your walls. Read-only first, with a person approving anything written back. The rules we always follow, and the ones we never break."
+  crumbs={crumbs}
+>
+  <PageHero
+    eyebrow="For the IT head"
+    title="Your data stays inside your walls."
+    lead="The AI runs inside your network or your own cloud account. It reads first, with the least access it needs. A person in your company approves anything that is sent out or written back."
+    crumbs={crumbs}
+  >
+    <a class="btn btn-primary" href="/contact/">Talk to us for 20 minutes</a>
+  </PageHero>
+
+  <section class="sec" aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">How it is built</p>
+        <h2 id="flow-title">Three lines of control, in order.</h2>
+      </div>
+      <div style="margin-top: 56px">
+        <SafeByDesign full />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="rules-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">The rules</p>
+        <h2 id="rules-title">What we always do, and what we never do.</h2>
+      </div>
+      <div class="rules">
+        <div class="always rv">
+          <h3>We always</h3>
+          <ul>
+            {alwaysRules.map((rule) => (
+              <li>{rule}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="never rv" style="--d: 0.08s">
+          <h3>We never</h3>
+          <ul>
+            {neverRules.map((rule) => (
+              <li>{rule}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="sap-title">
+    <div class="wrap grid-2">
+      <div class="rv">
+        <p class="eyebrow">SAP and the ERP</p>
+        <h2 id="sap-title">Nothing changes in your ERP without a person's approval.</h2>
+      </div>
+      <div class="rv">
+        <p class="muted" style="font-size: 19px">
+          SAP records what happened. We read it, and we confirm the data route in writing before any contract. Where
+          SAP is in use, we read only through routes SAP approves, or through your own exports and warehouse. Fineshift
+          is not an SAP partner.
+        </p>
+        <p class="small muted" style="margin-top: 20px">SAP is a trademark of SAP SE. Fineshift is not affiliated with SAP SE.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="dpdp-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">Your agreement</p>
+        <h2 id="dpdp-title">A data processing agreement, under the DPDP Act, before any work starts.</h2>
+        <p>The agreement covers who may see your data and where it is kept. Your IT head reviews it first.</p>
+      </div>
+      <div class="cols-3">
+        <article class="pillar rv">
+          <span class="num">01</span>
+          <h3>Read-only first</h3>
+          <p>Least permissions. Anything written back waits for a person's approval.</p>
+        </article>
+        <article class="pillar rv" style="--d: 0.08s">
+          <span class="num">02</span>
+          <h3>Every action logged</h3>
+          <p>Each helper action is recorded, so your team can see what happened and when.</p>
+        </article>
+        <article class="pillar rv" style="--d: 0.16s">
+          <span class="num">03</span>
+          <h3>Signed before work starts</h3>
+          <p>A data processing agreement under the DPDP Act, reviewed by your IT head first.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="site-title">
+    <div class="wrap grid-2">
+      <div class="rv">
+        <p class="eyebrow">This website</p>
+        <h2 id="site-title">The site is built to be checked.</h2>
+      </div>
+      <div class="rv">
+        <p class="muted" style="font-size: 19px">
+          This website is static. It has no database, no login and no admin screen open to the public. It never asks a
+          visitor to upload a file or company data. Forms send only the answers you type.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Bring your IT head. We will walk through every line." text="A 20-minute call with the people who will build it, using these rules as the agenda." />
+</Base>

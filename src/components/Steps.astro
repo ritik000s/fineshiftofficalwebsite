@@ -1,31 +1,23 @@
 ---
 import { steps } from '../data/site';
+
+interface Props {
+  /** Show the extra line under each step (used on How we start). */
+  detail?: boolean;
+}
+const { detail = false } = Astro.props;
 ---
 
-<section id="how-we-start" class="sec" style="max-width: 1160px; margin: 0 auto; padding: 88px 20px">
-  <h2 style="margin: 0 0 40px; max-width: 800px; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em">
-    Four small steps. You see a result before each bigger decision.
-  </h2>
-  <ol
-    class="steps"
-    style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 40px 28px"
-  >
-    {steps.map((step) => (
-      <li data-rv>
-        <div
-          aria-hidden="true"
-          style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; height: 78px; align-content: end; max-width: 240px"
-        >
-          {step.blocks.map((block) => (
-            <div
-              style={`height: 34px; border-radius: 4px; background: ${block.colour}; grid-column: span ${block.span}`}
-            ></div>
-          ))}
-        </div>
-        <div style="margin-top: 14px; font-weight: 600; color: #0a6660">{step.time}</div>
-        <h3 style="margin: 2px 0 6px; font-size: 25px; line-height: 1.2; font-weight: 600">{step.name}</h3>
-        <div>{step.text}</div>
+<ol class="timeline rv">
+  {
+    steps.map((step, i) => (
+      <li class="step">
+        <div class="node" aria-hidden="true">{i + 1}</div>
+        <div class="step-time">{step.time}</div>
+        <h3>{step.name}</h3>
+        <p>{step.text}</p>
+        {detail && <p class="detail">{step.detail}</p>}
       </li>
-    ))}
-  </ol>
-</section>
+    ))
+  }
+</ol>

@@ -1,0 +1,58 @@
+---
+import { desks } from '../data/site';
+const START = 4; // Test and inspect: the stuck desk the page opens on
+---
+
+<section class="desk-wrap" data-desks aria-labelledby="order-line-title">
+  <div class="desk-stage">
+    <div class="wrap">
+      <div class="desk-head">
+        <div>
+          <p class="eyebrow">The order line</p>
+          <h2 id="order-line-title">One order, eight desks. See where it gets stuck.</h2>
+        </div>
+        <p class="small muted" style="max-width: 36ch">
+          Scroll, or tap a desk. Each one shows where the order waits and what the helper does about it.
+        </p>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div data-fill></div></div>
+      <div class="desks" role="group" aria-label="The eight desks of the order line">
+        {
+          desks.map((desk, i) => (
+            <button
+              type="button"
+              class:list={['desk', { money: i > 5 }]}
+              data-stuck={desk.stuck}
+              data-help={desk.help}
+              aria-pressed={i === START ? 'true' : 'false'}
+            >
+              <svg viewBox="0 0 96 80" aria-hidden="true">
+                <path class="tint" d={desk.fill} />
+                <path
+                  d={desk.line}
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="n">{desk.name}</span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="desk-detail">
+        <div>
+          <div class="label">Where it gets stuck</div>
+          <div class="text" id="desk-stuck">{desks[START]!.stuck}</div>
+        </div>
+        <div>
+          <div class="label">What our helper does</div>
+          <div class="text" id="desk-help">{desks[START]!.help}</div>
+        </div>
+      </div>
+      <p class="illus">Illustration. The desks are a picture of the flow, not a view of any company.</p>
+    </div>
+  </div>
+</section>

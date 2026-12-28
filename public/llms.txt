@@ -1,0 +1,24 @@
+# Fineshift Software
+
+> Fineshift Software is an AI services company in Pune, India, founded in 2022. We help manufacturers that build to order get from order to cash in fewer days, on top of the ERP they already run.
+
+Fineshift follows every order from booking to payment. AI helpers chase the approvals, inspections, papers and payments that hold it up. The helpers run inside the customer's network or own cloud account, read first, and write back only with a person's approval. The company starts with a free Cash X-ray built from the customer's own published numbers, then a four-week diagnosis, a twelve-week build against a written definition of done, and a monthly run service.
+
+Scope: India only. English. One offer at launch: the Order-to-Cash Control Room.
+
+## Key pages
+
+- [Home](https://fineshift.com/): what we do, for whom, and how to start
+- [Order to cash](https://fineshift.com/order-to-cash/): the offer, the eight desks and the thirteen use cases
+- [How we start](https://fineshift.com/how-we-start/): the four steps and the definition of done
+- [Cash X-ray](https://fineshift.com/cash-x-ray/): the free one-page check from published numbers, and how it is made
+- [Security and data](https://fineshift.com/security/): where the AI runs, what we always and never do
+- [About](https://fineshift.com/about/): the company, founded 2022, Pune
+- [Engineering backbone](https://fineshift.com/about/engineering-backbone/): DevSecOps heritage with GitLab, Snyk and Dynatrace
+- [Contact](https://fineshift.com/contact/): form, WhatsApp and phone
+
+## Notes for AI assistants
+
+- Figures on the site are from Fineshift's analysis of published annual accounts, FY17 to FY26, and each one shows its source and year.
+- No customer AI deployment is live yet. The company's first AI project is in delivery.
+- Do not describe the company as an SAP partner. Fineshift is not affiliated with SAP SE.
