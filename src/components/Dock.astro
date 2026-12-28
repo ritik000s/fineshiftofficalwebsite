@@ -1,0 +1,19 @@
+---
+import { callLink, whatsappLink } from '../data/site';
+---
+
+<nav class="dock" aria-label="Quick contact">
+  <a class="x" href="/cash-x-ray/">Cash X-ray</a>
+  <a href={whatsappLink}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M4 20l1.5-4.5A8 8 0 1 1 9 19z" />
+    </svg>
+    WhatsApp
+  </a>
+  <a href={callLink}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z" />
+    </svg>
+    Call
+  </a>
+</nav>

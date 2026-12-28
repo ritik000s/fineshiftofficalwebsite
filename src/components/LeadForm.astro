@@ -1,0 +1,113 @@
+---
+import { leadEndpoint } from '../data/site';
+
+interface Props {
+  kind: 'xray' | 'contact';
+}
+const { kind } = Astro.props;
+
+const roles = [
+  'CFO or finance head',
+  'MD or promoter',
+  'Finance controller',
+  'Operations or planning',
+  'Sales or commercial',
+  'IT',
+  'Other',
+];
+const waits = [
+  'Drawings and approvals',
+  'Customer inspection and testing',
+  'Dispatch and papers',
+  'Billing after dispatch',
+  'Collections and disputes',
+  'Retention and guarantees',
+  'The cash forecast',
+  'Not sure yet',
+];
+const id = kind;
+---
+
+<form
+  class="form"
+  data-form
+  data-kind={kind}
+  data-endpoint={leadEndpoint}
+  novalidate
+  aria-describedby={`${id}-note`}
+>
+  <label>
+    Name
+    <input name="name" type="text" autocomplete="name" required />
+  </label>
+  <label>
+    Work email
+    <input name="email" type="email" autocomplete="email" required />
+  </label>
+  <label>
+    Company
+    <input name="company" type="text" autocomplete="organization" required />
+  </label>
+  {
+    kind === 'xray' ? (
+      <>
+        <label>
+          Your role
+          <select name="role" required>
+            <option value="">Choose one</option>
+            {roles.map((r) => (
+              <option>{r}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>Phone or WhatsApp <small>(optional)</small></span>
+          <input name="phone" type="tel" autocomplete="tel" />
+        </label>
+      </>
+    ) : (
+      <>
+        <label>
+          <span>Phone or WhatsApp <small>(optional)</small></span>
+          <input name="phone" type="tel" autocomplete="tel" />
+        </label>
+        <label>
+          Where do your orders wait?
+          <select name="waits">
+            <option value="">Choose one (optional)</option>
+            {waits.map((w) => (
+              <option>{w}</option>
+            ))}
+          </select>
+        </label>
+      </>
+    )
+  }
+  <div class="full">
+    <label class="consent" style="font-weight: 400">
+      <input type="checkbox" name="consent" required />
+      <span>
+        I agree that Fineshift may reply to me about this request. Read the <a href="/privacy/">privacy notice</a>.
+      </span>
+    </label>
+  </div>
+  <!-- Honeypot: people do not see it, bots fill it in. -->
+  <div class="hp" aria-hidden="true">
+    <label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <div class="full submit">
+    <div>
+      <button class="btn btn-primary" type="submit">
+        {kind === 'xray' ? "Request your company's Cash X-ray" : 'Send my request'}
+      </button>
+      <p class="small muted" style="margin-top: 12px" id={`${id}-note`}>
+        {
+          kind === 'xray'
+            ? 'A person will send your page within two working days. We use only numbers your company has already published.'
+            : 'Someone from Fineshift will reply within one working day. [Reply time: Amit to confirm]'
+        }
+      </p>
+    </div>
+    <p class="form-status" role="status" data-status></p>
+  </div>
+</form>

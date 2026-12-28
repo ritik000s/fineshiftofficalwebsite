@@ -1,43 +1,162 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Desks from '../components/Desks.astro';
-import WaitingDays from '../components/WaitingDays.astro';
-import ControlRoom from '../components/ControlRoom.astro';
-import Calculator from '../components/Calculator.astro';
+import Ticker from '../components/Ticker.astro';
+import Story from '../components/Story.astro';
+import OrderLine from '../components/OrderLine.astro';
+import Capabilities from '../components/Capabilities.astro';
+import SafeByDesign from '../components/SafeByDesign.astro';
 import Steps from '../components/Steps.astro';
-import Security from '../components/Security.astro';
 import Numbers from '../components/Numbers.astro';
-import About from '../components/About.astro';
-import CashXray from '../components/CashXray.astro';
-import Footer from '../components/Footer.astro';
-import ContactBar from '../components/ContactBar.astro';
+import WhoFor from '../components/WhoFor.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { industries } from '../data/site';
+
+const pillars = [
+  {
+    title: 'Production, in writing.',
+    text: 'Every build carries a written definition of done, signed before work starts.',
+  },
+  {
+    title: 'Your systems, your data, your walls.',
+    text: 'It sits on what you already run. It reads first, and writes only with a person’s approval.',
+  },
+  {
+    title: 'Four small steps, counted in days and ₹ Cr.',
+    text: 'You see a result before each bigger decision. Value is measured against a baseline both sides sign.',
+  },
+  {
+    title: 'We stay to run it.',
+    text: 'We do not hand over a report or a dashboard and leave. We report days and cash every month.',
+  },
+];
+
 ---
 
 <Base
-  title="Fineshift | Order to cash for manufacturers in India"
-  description="Fineshift follows every order from booking to payment for Indian manufacturers that build to order, on top of the ERP they already run."
+  title="Order to cash for manufacturers | Fineshift"
+  description="Fineshift follows every order from booking to payment for Indian manufacturers that build to order. Start with a free Cash X-ray."
 >
-  <div id="top"></div>
-  <Header />
-  <main id="main">
-    <Hero />
-    <Desks />
-    <WaitingDays />
-    <ControlRoom />
-    <Calculator />
-    <Steps />
-    <Security />
-    <Numbers />
-    <About />
-    <CashXray />
-  </main>
-  <Footer />
-  <ContactBar />
-</Base>
+  <Hero />
+  <Ticker />
+  <Story />
+  <OrderLine />
+  <Capabilities />
 
-<script>
-  import '../scripts/widgets';
-  import '../scripts/motion';
-</script>
+  <section class="sec" aria-labelledby="safe-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">Safe by design</p>
+        <h2 id="safe-title">Your data stays inside your walls.</h2>
+        <p>
+          Read-only first. A person approves anything that goes out. Nothing is copied to our laptops, and nothing is
+          shared between customers.
+        </p>
+      </div>
+      <div style="margin-top: 56px">
+        <SafeByDesign />
+      </div>
+      <p style="margin-top: 28px">
+        <a class="link" href="/security/">Read the security and data rules →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">How we start</p>
+        <h2 id="start-title">Four small steps. You see a result before each bigger decision.</h2>
+        <p>Each step has a written outcome, a duration and a sign-off. You decide whether to take the next one.</p>
+      </div>
+      <Steps />
+      <p style="margin-top: 48px">
+        <a class="link" href="/how-we-start/">See what each step gives you →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="numbers-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">Your own numbers first</p>
+        <h2 id="numbers-title">What the published numbers say.</h2>
+        <p>
+          Indian makers that build to order carry a lot of cash in stock and unpaid bills. The figures below are from
+          published accounts. Each one shows its source.
+        </p>
+      </div>
+      <Numbers />
+      <p class="small muted" style="margin-top: 24px; max-width: 80ch">
+        Medians across the companies that build to order. Each median is taken on its own, so the figures do not add up
+        exactly.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="who-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">Who it is for</p>
+        <h2 id="who-title">Built for manufacturers that build to a customer's order.</h2>
+        <p>
+          Transformers and switchgear, process equipment, machine tools, defence and aerospace parts, forgings and
+          precision parts.
+        </p>
+      </div>
+      <div class="chips" style="margin-top: 28px" aria-label="Kinds of maker">
+        {industries.map((item) => (
+          <span style="font-size: 15px; padding: 9px 14px">{item}</span>
+        ))}
+      </div>
+      <div style="margin-top: 56px">
+        <WhoFor />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">Why Fineshift</p>
+        <h2 id="why-title">Four things you can hold us to.</h2>
+        <p>
+          Since 2022 we have helped banks and insurers ship software securely and under audit. We bring the same
+          discipline to the order line of manufacturers.
+        </p>
+      </div>
+      <div class="cols-2">
+        {
+          pillars.map((p, i) => (
+            <article class="pillar rv" style={`--d: ${i * 0.08}s`}>
+              <span class="num">0{i + 1}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="leads-title">
+    <div class="wrap grid-2">
+      <div class="rv">
+        <p class="eyebrow">Where it leads</p>
+        <h2 id="leads-title">One department at a time, on the same data.</h2>
+      </div>
+      <div class="rv">
+        <p class="muted" style="font-size: 19px">
+          Cash and collections come first, then orders, dispatch and billing. Pricing and quotes, the month-end and
+          board pack, purchase and planning, and the production desk follow. Plant and machine data come later, with
+          partners, when a customer's own trigger calls for it.
+        </p>
+        <p style="margin-top: 22px">
+          <a class="link" href="/order-to-cash/">Read what the order line does →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

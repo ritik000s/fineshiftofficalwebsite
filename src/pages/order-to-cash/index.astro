@@ -1,0 +1,194 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Steps from '../../components/Steps.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Capabilities from '../../components/Capabilities.astro';
+import { desks, faqs, processNotes } from '../../data/site';
+
+const crumbs = [{ name: 'Order to cash', path: '/order-to-cash/' }];
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Order-to-Cash Control Room',
+    serviceType: 'Order-to-cash control for manufacturers that build to order',
+    description:
+      'One screen and one set of AI helpers that follow every order from booking to payment, on top of the ERP the company already runs. Read-only first, with a person approving anything written back.',
+    provider: { '@type': 'Organization', name: 'Fineshift Software' },
+    areaServed: { '@type': 'Country', name: 'India' },
+    url: 'https://fineshift.com/order-to-cash/',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.orderToCash.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+const problems = [
+  'The orders are there. The dispatch moved to next quarter.',
+  "The customer's inspection was delayed, so we could not bill.",
+  'The site was not ready to take delivery.',
+  'Working capital days went up because we grew.',
+];
+---
+
+<Base
+  title="Order to cash | Fineshift"
+  description="One screen and AI helpers follow every order across eight desks, from booking to payment. Helpers chase what is stuck. A person approves."
+  crumbs={crumbs}
+  schema={schema}
+>
+  <PageHero
+    eyebrow="The offer"
+    title="Every order, from booking to payment, on one line."
+    lead="The Order-to-Cash Control Room is one screen and one set of AI helpers. They follow each order across eight desks. People see every order's stage, helpers chase what is stuck, and each person is told what needs a decision today."
+    crumbs={crumbs}
+  >
+    <a class="btn btn-primary" href="/cash-x-ray/">Get your company's Cash X-ray</a>
+    <a class="btn btn-ghost" href="/contact/">Talk to us for 20 minutes</a>
+  </PageHero>
+
+  <section class="sec bg-2" aria-labelledby="problem-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">The problem</p>
+        <h2 id="problem-title">These companies are profitable. Their cash is stuck.</h2>
+        <p>
+          The days sit at the hand-offs between departments and at the customer's gate: approval, inspection, papers and
+          follow-up. The ERP records what happened. It does not chase.
+        </p>
+      </div>
+      <div class="cols-2">
+        {problems.map((line, i) => (
+          <article class="pillar rv" style={`--d: ${i * 0.06}s`}>
+            <span class="num">“</span>
+            <p style="color: var(--text); font-size: 19px">{line}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="desks-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">Eight desks</p>
+        <h2 id="desks-title">Where an order gets stuck, and what the helper does.</h2>
+        <p>Order, design, buy, make, test and inspect, dispatch, bill, collect. One order moves across all eight.</p>
+      </div>
+      <div class="cols-4">
+        {desks.map((desk, i) => (
+          <article class="pillar rv" style={`--d: ${(i % 4) * 0.06}s`}>
+            <span class="num" style="margin-bottom: 10px">0{i + 1}</span>
+            <h3 style="font-size: 20px">{desk.name}</h3>
+            <p class="small" style="margin-top: 12px"><strong style="color: var(--amber)">Stuck:</strong> {desk.stuck}</p>
+            <p class="small" style="margin-top: 8px"><strong style="color: var(--lime)">Helper:</strong> {desk.help}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Three questions for every process.</h2>
+        <p>The method is the same for each desk. We do not add AI to the old way of working.</p>
+      </div>
+      <div class="cols-3">
+        {processNotes.map((note, i) => (
+          <article class="pillar rv" style={`--d: ${i * 0.08}s`}>
+            <span class="num">0{i + 1}</span>
+            <h3>{note.title}</h3>
+            <p>{note.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Capabilities />
+
+  <section class="sec paper" aria-labelledby="not-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">What it is not</p>
+        <h2 id="not-title">Not an ERP. Not a dashboard. Not a study.</h2>
+        <p>You keep the ERP as the ledger. A dashboard shows the number. A study ends as a report. This is a working system that runs every week, and we stay to run it.</p>
+      </div>
+      <div class="cols-3">
+        <article class="pillar rv">
+          <span class="num">ERP</span>
+          <h3>It sits on top</h3>
+          <p>It reads your ERP, your trackers and your mail. It does not replace them.</p>
+        </article>
+        <article class="pillar rv" style="--d: 0.08s">
+          <span class="num">Dashboard</span>
+          <h3>It acts, not only shows</h3>
+          <p>Helpers chase, warn and tell each person what to do today.</p>
+        </article>
+        <article class="pillar rv" style="--d: 0.16s">
+          <span class="num">Study</span>
+          <h3>It keeps running</h3>
+          <p>We build what a review recommends, and report days and cash every month.</p>
+        </article>
+      </div>
+      <p class="illus" style="margin-top: 24px; color: var(--ink-muted)">Screens on this site are illustrations until real ones exist, and are labelled as such.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="measure-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">What we measure</p>
+        <h2 id="measure-title">Days, ₹ Cr and on-time dispatch, against a baseline you sign.</h2>
+        <p>Before the build starts, we agree the baseline. Every month after that, we report the same measures against it.</p>
+      </div>
+      <div class="cols-3">
+        <article class="pillar rv">
+          <span class="num">Days</span>
+          <h3>Days of sales stuck</h3>
+          <p>Stock plus customer dues, less supplier dues, in days of sales. Measured the same way each month.</p>
+        </article>
+        <article class="pillar rv" style="--d: 0.08s">
+          <span class="num">₹ Cr</span>
+          <h3>The gap, in rupees</h3>
+          <p>The gap in days, turned into rupees on your own sales. Shown as arithmetic, never as a promise.</p>
+        </article>
+        <article class="pillar rv" style="--d: 0.16s">
+          <span class="num">On time</span>
+          <h3>Dispatch on the date</h3>
+          <p>Orders that leave on the date promised, and the ones that slip, with the reason written next to each.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="model-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">How a customer buys</p>
+        <h2 id="model-title">Four steps. The next department comes only after the first one works.</h2>
+      </div>
+      <Steps />
+      <p style="margin-top: 44px">
+        <a class="link" href="/how-we-start/">See what each step gives you, and the definition of done →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-title">
+    <div class="wrap">
+      <Faq items={faqs.orderToCash} title="Questions CFOs and heads of operations ask" />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

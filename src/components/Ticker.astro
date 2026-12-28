@@ -1,0 +1,23 @@
+---
+const items = [
+  'See every order',
+  'Chase what is stuck',
+  'Tell each person what to decide today',
+  'Inside your walls',
+  'Read-only first',
+  'A person approves what goes out',
+  'We stay to run it',
+];
+---
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    {[0, 1].map(() => (
+      <div style="display: flex">
+        {items.map((item) => (
+          <span>{item}</span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

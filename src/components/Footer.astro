@@ -1,42 +1,56 @@
 ---
 import { company } from '../data/site';
+const year = new Date().getFullYear();
 ---
 
-<footer style="background: #0f2322; color: #cbdcda; font-size: 15px; overflow: hidden">
-  <div style="max-width: 1160px; margin: 0 auto; padding: 64px 20px 0">
-    <img
-      src="/fineshift-logo-dark.png"
-      alt="Fineshift"
-      width="569"
-      height="131"
-      loading="lazy"
-      style="display: block; width: 100%; max-width: 480px; height: auto"
-    />
-  </div>
-  <div style="max-width: 1160px; margin: 0 auto; padding: 52px 20px 110px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 56px">
-    <div>
-      Fineshift Software is an AI services company that helps Indian manufacturers that build to order get from order to
-      cash in fewer days, on top of the ERP they already run.
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="brand" src="/fineshift-logo-dark.png" alt="Fineshift" width="569" height="131" loading="lazy" />
+        <p>
+          Fineshift Software is an AI services company that helps Indian manufacturers that build to order get from
+          order to cash in fewer days, on top of the ERP they already run.
+        </p>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/order-to-cash/">Order to cash</a></li>
+          <li><a href="/how-we-start/">How we start</a></li>
+          <li><a href="/security/">Security and data</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/about/engineering-backbone/">Engineering backbone</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Start</h3>
+        <ul>
+          <li><a href="/cash-x-ray/">Get your Cash X-ray</a></li>
+          <li><a href="/contact/">Talk to us for 20 minutes</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <address style="font-style: normal; display: grid; gap: 10px">
+          <span><strong style="color: var(--text)">{company.legalName}</strong></span>
+          <span>{company.registeredOffice || '[Registered office]'}</span>
+          <span>CIN: {company.cin || '[CIN, as per the MCA record]'}</span>
+          <span>{company.grievanceContact || '[Contact person for queries and grievances]'}</span>
+          <span>{company.phone || '[Phone]'}</span>
+          <span>{company.email || '[Role email address]'}</span>
+        </address>
+      </div>
     </div>
-    <div>
-      <strong style="color: #ffffff">Fineshift Software Private Limited</strong>
-      <br />
-      {company.registeredOffice || '[Registered office]'}
-      <br />
-      {company.cin || '[CIN, as per the MCA record]'}
-      <br />
-      {company.grievanceContact || '[Contact person for queries and grievances]'}
+    <div class="foot-legal">
+      <span>© {year} Fineshift Software Private Limited. Pune, India. Last updated: {company.lastUpdated}</span>
+      <span>
+        <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/cookies/">Cookies</a>
+      </span>
     </div>
-    <div id="contact">
-      {company.phone || '[Phone]'}
-      <br />
-      {company.whatsapp || '[WhatsApp]'}
-      <br />
-      {company.email || '[Role email address]'}
-      <br />
-      Privacy, Terms, Cookies
-      <br />
-      Last updated: {company.lastUpdated || '[date]'}
-    </div>
+    <p class="small" style="margin-top: 18px; color: var(--muted)">
+      SAP is a trademark of SAP SE. Fineshift is not affiliated with SAP SE.
+    </p>
   </div>
 </footer>
