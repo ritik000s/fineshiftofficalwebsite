@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const groups = [
+  { id: 'productivity', name: 'Productivity', cases: [
+    { use: 'Machine and station productivity', sees: 'Controller signal and camera: spindle running, job loaded, station manned', logic: 'Classifies run, idle and stop. Takes the stop reason from the controller signal, cross-checked by camera. Counts jobs', gets: 'Availability, cycle time and stop reasons per machine and shift' },
+    { use: 'Welding bay utilisation', sees: 'Arc light in each bay; powersource current where available', logic: 'Totals arc-on, fitup and waiting time', gets: 'Bay utilisation by shift and waiting time by bay' },
+    { use: 'Material movement and yard', sees: 'Jobs, trolleys and finished units in bays and yard', logic: 'Tracks location, dwell time and free space', gets: 'Where each job is, what has waited longest, how full the yard is' },
+  ] },
+  { id: 'process', name: 'Process', cases: [
+    { use: 'Process-step compliance', sees: 'The steps performed at a station', logic: 'Checks each step happened, in order, the right number of times', gets: 'A step record per job and an alert on a missed step' },
+    { use: 'Test discipline', sees: 'The job on the test stand and the gauge display', logic: 'Checks the test ran for the required hold time', gets: 'A time-stamped test record with photos, linked to the serial number. The result itself comes from your instrument' },
+  ] },
+  { id: 'quality', name: 'Quality', cases: [
+    { use: 'Assembly completeness and surface checks', sees: 'The assembly or surface at a hold point, under controlled lighting', logic: 'Compares it with the reference for that model', gets: 'Pass or hold with a marked photo. Doubtful parts go to a person' },
+  ] },
+  { id: 'safety', name: 'Safety', cases: [
+    { use: 'Safety and PPE zones', sees: 'People and vehicles in marked zones: crane loads, weld bays, test areas', logic: 'Checks PPE and restricted-zone entry', gets: 'A live alert to the supervisor and a zone-level trend' },
+  ] },
+  { id: 'records', name: 'Records', cases: [
+    { use: 'Records with photo proof', sees: 'Each stage of a job', logic: 'Ties images to work order and serial number', gets: 'A searchable build record for inspections, audits and disputes' },
+  ] },
+];
+---
+
+<Base
+  title="Plant use cases: productivity, quality, safety | Fineshift"
+  description="Eight plant use cases for cameras and machine signals: what the system sees, the logic applied and what your plant gets."
+  crumbs={[{ name: 'Use cases', path: '/use-cases/' }]}
+>
+  <PageHero
+    title="Eight jobs for cameras and machine signals."
+    lead="Each reads the same way: what it sees, the logic, what you get."
+    crumbs={[{ name: 'Use cases', path: '/use-cases/' }]}
+  >
+    <nav class="anchors" aria-label="Use case groups">
+      {groups.map((g) => <a href={`#${g.id}`}>{g.name}</a>)}
+    </nav>
+  </PageHero>
+
+  {groups.map((g, gi) => (
+    <section class:list={['sec', gi % 2 ? '' : 'bg-2']} id={g.id} aria-labelledby={`${g.id}-title`}>
+      <div class="wrap">
+        <div class="head rv"><h2 id={`${g.id}-title`}>{g.name}</h2></div>
+        <div class="cards-3 rv">
+          {g.cases.map((c) => (
+            <article class="case-card">
+              <h3>{c.use}</h3>
+              <dl>
+                <dt>SEES</dt><dd>{c.sees}</dd>
+                <dt>LOGIC</dt><dd>{c.logic}</dd>
+                <dt>YOU GET</dt><dd>{c.gets}</dd>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="sec bg-2" aria-labelledby="people-title">
+    <div class="wrap">
+      <div class="panel-teal rv">
+        <h2 id="people-title">We measure stations and processes, not individuals.</h2>
+        <p>Reports are by station, machine, zone and shift, never by named person.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" aria-labelledby="other-title">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 id="other-title">Have a different station in mind?</h2>
+        <p>Send photos. We will tell you plainly whether a camera can do the job.</p>
+      </div>
+      <div class="btns rv"><a class="btn btn-primary" href="/contact/">Send photos for a free check</a></div>
+    </div>
+  </section>
+</Base>

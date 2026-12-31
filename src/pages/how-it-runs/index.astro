@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PipelineDiagram from '../../components/PipelineDiagram.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const layers = [
+  ['01 Capture', 'Industrial IP cameras with controlled lighting. Machine signals from PLC, CNC or welding source over OPC UA or Modbus TCP'],
+  ['02 Data', 'An edge PC at the bay turns frames into events. Events and evidence clips go to an on-site store'],
+  ['03 AI', 'Models run on the edge PC or your own server. Training and retraining are done on site, with versioned models'],
+  ['04 Logic', 'A rules engine applies your plant’s rules. Rules are configurable and visible'],
+  ['05 Output', 'Dashboards, shift and daily brief, alerts, connectors to your systems'],
+];
+---
+
+<Base
+  title="How it runs: offline, inside your network | Fineshift"
+  description="Fineshift plant vision is designed to run fully inside your plant network: no internet, no cloud. Five layers and open connectors to MES, SAP and IoT."
+  crumbs={[{ name: 'How it runs', path: '/how-it-runs/' }]}
+>
+  <PageHero
+    dark
+    title="Built to run inside your plant network, with nothing outside it."
+    lead="No internet. No cloud. No licence server outside your walls."
+    crumbs={[{ name: 'How it runs', path: '/how-it-runs/' }]}
+  />
+
+  <section class="sec" aria-labelledby="layers-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="layers-title">Five layers, all on your site.</h2></div>
+      <div class="rv" style="margin-top: 56px"><PipelineDiagram /></div>
+      <table class="data-table rv">
+        <thead><tr><th scope="col">Layer</th><th scope="col">What sits there</th></tr></thead>
+        <tbody>
+          {layers.map(([layer, what]) => <tr><th scope="row">{layer}</th><td>{what}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="systems-title">
+    <div class="wrap grid-2">
+      <div class="rv">
+        <h2 id="systems-title">A data source for the platform you built.</h2>
+        <p class="note" style="margin-top: 20px">Each connector is scoped per system with your digital team and tested at site.</p>
+      </div>
+      <ul class="check-list rv">
+        <li><strong>Your IoT platform and historian:</strong> OPC UA or MQTT.</li>
+        <li><strong>MES:</strong> events, counts and step records over REST or OPC UA.</li>
+        <li><strong>SAP:</strong> confirmations and records through the interface your team approves.</li>
+        <li><strong>Export:</strong> events and images in open formats.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="security-title">
+    <div class="wrap grid-2">
+      <div class="rv"><h2 id="security-title">The controls, as designed.</h2></div>
+      <ul class="check-list rv">
+        <li>Processing, storage and models sit on an edge PC or your own server, inside the plant network.</li>
+        <li>No video, image or event data leaves the plant unless you choose to send it.</li>
+        <li>Cameras and edge devices sit on their own network segment. Only agreed, documented ports open towards plant systems.</li>
+        <li>Updates come as offline packages, installed under your change control.</li>
+        <li>Access is role-based, with an audit log.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="upkeep-title">
+    <div class="wrap grid-2">
+      <div class="rv"><h2 id="upkeep-title">When lighting or parts change.</h2></div>
+      <div class="rv">
+        <p class="lead-text">New variants, shifted lighting or a knocked camera affect results. Retraining is done on site, and your team signs off each new model version.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

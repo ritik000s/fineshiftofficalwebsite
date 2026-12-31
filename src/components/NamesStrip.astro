@@ -1,0 +1,11 @@
+---
+import { customerQualifier, customerNames } from '../data/site';
+// The qualifier and the names are one component. They never appear apart.
+---
+
+<div class="names">
+  <p class="qualifier">{customerQualifier}</p>
+  <ul class="names-grid">
+    {customerNames.map((name) => <li>{name}</li>)}
+  </ul>
+</div>

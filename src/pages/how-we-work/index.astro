@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const steps = [
+  { t: 'Free photo and video check.', x: 'Send photos or a short video. We reply with what is feasible, what is not, and what a trial would test.' },
+  { t: 'Short paid site trial.', x: 'At your station, with your parts. Lighting, mounting and part mix decide the result, so we test them first.' },
+  { t: 'One station.', x: 'Built, integrated and handed over against the agreed criteria.' },
+  { t: 'Roll-out.', x: 'The same job on other machines and plants, as a repeatable template.' },
+];
+---
+
+<Base
+  title="How we work: prove it on one station first | Fineshift"
+  description="Free photo and video check, short paid site trial, one station, then rollout. Written acceptance criteria. You own the hardware and the data."
+  crumbs={[{ name: 'How we work', path: '/how-we-work/' }]}
+>
+  <PageHero
+    title="Proof on your parts before any roll-out."
+    lead="Four steps. After each one, the decision is yours."
+    crumbs={[{ name: 'How we work', path: '/how-we-work/' }]}
+  />
+
+  <section class="sec" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="steps-title" class="sr-only">The four steps</h2></div>
+      <ol class="cases four rv">
+        {steps.map((s, i) => (
+          <li><span class="num">{i + 1}</span><h3>{s.t}</h3><p>{s.x}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="accept-title">
+    <div class="wrap grid-2">
+      <div class="rv"><h2 id="accept-title">A written definition of done.</h2></div>
+      <div class="rv">
+        <p class="lead-text">Before the trial we agree in writing what is measured, on which parts, and what counts as a pass. We quote no accuracy figure in advance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" aria-labelledby="own-title">
+    <div class="wrap grid-2">
+      <div class="rv"><h2 id="own-title">You own it.</h2></div>
+      <div class="rv">
+        <p class="lead-text">You own the hardware and the data: video, images and event records, exportable in open formats. Ownership of trained models is agreed in the contract.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="support-title">
+    <div class="wrap grid-2">
+      <div class="rv"><h2 id="support-title">Support from Pune, on site when needed.</h2></div>
+      <ul class="check-list rv">
+        <li>Documentation and handover so your team can run the station.</li>
+        <li>Training for operators, maintenance and IT.</li>
+        <li>On-site support in India, with response terms written into the agreement.</li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

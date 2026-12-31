@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PipelineDiagram from '../../components/PipelineDiagram.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const steps = [
+  { t: 'Capture.', x: 'Fixed industrial cameras watch the station. Where a machine signal is the better source, we read it from the PLC or controller and the camera cross-checks it.' },
+  { t: 'Data.', x: 'An edge PC turns video into time-stamped events: start, stop, count, present, absent, defect.' },
+  { t: 'AI.', x: 'Models read what is happening. They are trained on your images, inside your plant.' },
+  { t: 'Logic.', x: 'Your rules run on the events: job done, cycle time, idle reason, wrong step, unsafe act. Rules are visible and editable, not buried in the model.' },
+  { t: 'Output.', x: 'Productivity by station, machine and shift. Alerts. A daily brief. Records with photo proof.' },
+];
+---
+
+<Base
+  title="Plant Vision & AI | Fineshift"
+  description="How Fineshift turns camera video and machine signals into events, plant logic and outputs: AI, software and integration from one team."
+  crumbs={[{ name: 'Plant Vision & AI', path: '/plant-vision-ai/' }]}
+>
+  <PageHero
+    title="A vision and event layer for the plant you already run."
+    lead="Cameras and machine signals go in. Productivity, alerts and records come out, in your own systems."
+    crumbs={[{ name: 'Plant Vision & AI', path: '/plant-vision-ai/' }]}
+  >
+    <a class="btn btn-primary" href="/contact/">Send photos for a free check</a>
+  </PageHero>
+
+  <section class="sec" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="steps-title">What happens between the camera and the report.</h2></div>
+      <div class="steps-layout">
+        <ol class="step-list">
+          {steps.map((s, i) => (
+            <li class="rv" data-step={i + 1}><span class="num">{i + 1}</span><div><h3>{s.t}</h3><p>{s.x}</p></div></li>
+          ))}
+        </ol>
+        <div class="sticky-diagram rv"><PipelineDiagram highlight={1} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="supply-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="supply-title">Three things, one accountable team.</h2></div>
+      <div class="cols-3">
+        <article class="pillar-light rv"><h3>AI.</h3><p>Models built for your parts, lighting and tasks.</p></article>
+        <article class="pillar-light rv"><h3>Software.</h3><p>Event store, rules engine, dashboards, brief and alerts.</p></article>
+        <article class="pillar-light rv"><h3>Integration.</h3><p>Cameras, lighting, edge PC, machine signals and connectors, scoped per system and tested at site.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="signal-title">
+    <div class="wrap grid-2">
+      <div class="rv"><h2 id="signal-title">Use the signal where the signal is right.</h2></div>
+      <div class="rv">
+        <p class="lead-text">A controller knows when the spindle runs. A camera shows whether the job was loaded and the station was manned. Stop reasons come from the controller signal, cross-checked by camera.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="later-title">
+    <div class="wrap grid-2">
+      <div class="rv"><h2 id="later-title">Once events are flowing.</h2></div>
+      <div class="rv">
+        <p class="lead-text">Prediction from MES and SAP data. Mobile robots through partners. These follow after the first stations are stable.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" aria-labelledby="inside-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="inside-title">All five steps are designed to run inside your plant.</h2></div>
+      <div class="btns rv"><a class="btn btn-ghost" href="/how-it-runs/">How it runs →</a></div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

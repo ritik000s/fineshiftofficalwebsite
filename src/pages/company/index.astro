@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import FactsBar from '../../components/FactsBar.astro';
+import NamesStrip from '../../components/NamesStrip.astro';
+import WorkPanel from '../../components/WorkPanel.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { techPartners } from '../../data/site';
+
+const team = [
+  { t: 'In-house.', x: 'AI, data, platform and security engineers. Project and delivery management.' },
+  { t: 'Retained experts.', x: 'Lighting, optics and machine-signal specialists.' },
+  { t: 'Local fabricators.', x: 'Structures and mounts.' },
+];
+const wont = [
+  'An accuracy figure before a trial on your parts.',
+  'Reports on named individuals. We report by station, machine, zone and shift.',
+  'Replacing your IoT or MES platform. We add to it.',
+  'Vision case studies before stations are in production.',
+];
+---
+
+<Base
+  title="Company | Fineshift Software, Pune, since 2022"
+  description="Fineshift Software Pvt Ltd: Pune, founded 2022, about 60 people, self-funded. From secure software delivery to plant vision and AI."
+  crumbs={[{ name: 'Company', path: '/company/' }]}
+>
+  <PageHero
+    title="An engineering company from Pune, built on its own revenue."
+    crumbs={[{ name: 'Company', path: '/company/' }]}
+  />
+  <FactsBar />
+
+  <section class="sec" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 id="story-title">From secure software delivery to the plant floor.</h2>
+      </div>
+      <div class="story-body rv">
+        <p>Fineshift Software Pvt Ltd was founded in Pune in 2022 and has grown to about 60 people without investor money. Our first business is secure software delivery: DevSecOps, application security, observability and software supply for banks, insurers, fintech firms and enterprises in India, under regulatory requirements. It includes more than 60 GitLab implementations.</p>
+        <p>The same discipline now goes into plant vision and AI: systems on the customer’s own infrastructure, with controlled changes and clear ownership.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="track-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="track-title" class="sr-only">Customers</h2></div>
+      <div class="rv"><NamesStrip /></div>
+    </div>
+  </section>
+
+  <section class="sec-tight" aria-labelledby="partners-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="partners-title" class="sr-only">Technology partners</h2></div>
+      <p class="partner-row rv">{techPartners}</p>
+    </div>
+  </section>
+
+  <section class="sec-tight bg-2" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="team-title" class="sr-only">Team</h2></div>
+      <div class="cols-3">
+        {team.map((t) => <article class="pillar-light rv"><h3>{t.t}</h3><p>{t.x}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="work-title">What we are working on now.</h2><p>Each item is shown at its true stage. We publish results when they exist.</p></div>
+      <div style="margin-top: 48px"><WorkPanel /></div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="wont-title">
+    <div class="wrap">
+      <div class="panel-magenta rv">
+        <h2 id="wont-title">What we will not promise</h2>
+        <ul>
+          {wont.map((w) => <li>{w}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand dark />
+</Base>

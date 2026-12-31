@@ -1,0 +1,81 @@
+---
+/** Inline SVG pipeline. Five boxes, a dashed boundary, one signal branch, and the systems it feeds. */
+interface Props {
+  /** Box to outline in amber, 1 to 5. */
+  highlight?: number;
+}
+const { highlight } = Astro.props;
+const steps = ['Capture', 'Data', 'AI', 'Logic', 'Output'];
+const label =
+  'Five steps inside the plant network: 01 Capture, 02 Data, 03 AI, 04 Logic, 05 Output. Machine signals from the PLC feed step 02. The output feeds MES, SAP, the historian and your IoT platform.';
+// Wide layout geometry (desktop)
+const W = 120;
+const H = 110;
+const Y = 120;
+const xs = [40, 200, 360, 520, 680];
+// Stacked layout geometry (under 768px)
+const BX = 24;
+const BW = 208;
+const BH = 60;
+const ys = [56, 156, 256, 356, 456];
+---
+
+<div class="pipe" data-pipe>
+  <svg class="pipe-wide" viewBox="0 0 1040 380" role="img" aria-label={label} focusable="false">
+    <defs>
+      <marker id="arr-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor" />
+      </marker>
+    </defs>
+    <rect class="boundary" x="20" y="40" width="800" height="260" rx="18" />
+    <text class="zone" x="40" y="72">INSIDE THE PLANT NETWORK</text>
+    {steps.map((name, i) => (
+      <g class:list={['node', { hot: highlight === i + 1 }]} data-box={i + 1}>
+        <rect x={xs[i]} y={Y} width={W} height={H} rx="10" />
+        <text class="n" x={xs[i] + 14} y={Y + 30}>{`0${i + 1}`}</text>
+        <text class="t" x={xs[i] + 14} y={Y + 72}>{name}</text>
+      </g>
+    ))}
+    {xs.slice(0, 4).map((x, i) => (
+      <line class="flow draw" x1={x + W} y1={Y + H / 2} x2={xs[i + 1]} y2={Y + H / 2} marker-end="url(#arr-w)" />
+    ))}
+    <path class="branch" d="M260 318 V230" />
+    <rect class="src" x="160" y="318" width="200" height="40" rx="8" />
+    <text class="src-t" x="260" y="343" text-anchor="middle">MACHINE SIGNALS (PLC)</text>
+    <line class="flow draw" x1="800" y1="175" x2="842" y2="175" marker-end="url(#arr-w)" />
+    <text class="sys" x="852" y="150">MES</text>
+    <text class="sys" x="852" y="175">SAP</text>
+    <text class="sys" x="852" y="200">HISTORIAN</text>
+    <text class="sys" x="852" y="225">YOUR IOT PLATFORM</text>
+  </svg>
+
+  <svg class="pipe-stack" viewBox="0 0 340 680" role="img" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor" />
+      </marker>
+    </defs>
+    <rect class="boundary" x="10" y="10" width="236" height="530" rx="16" />
+    <text class="zone" x="24" y="36">INSIDE THE PLANT NETWORK</text>
+    {steps.map((name, i) => (
+      <g class:list={['node', { hot: highlight === i + 1 }]} data-box={i + 1}>
+        <rect x={BX} y={ys[i]} width={BW} height={BH} rx="10" />
+        <text class="n" x={BX + 12} y={ys[i] + 22}>{`0${i + 1}`}</text>
+        <text class="t" x={BX + 12} y={ys[i] + 48}>{name}</text>
+      </g>
+    ))}
+    {ys.slice(0, 4).map((y, i) => (
+      <line class="flow draw" x1={BX + BW / 2} y1={y + BH} x2={BX + BW / 2} y2={ys[i + 1]} marker-end="url(#arr-s)" />
+    ))}
+    <path class="branch" d="M232 186 H266" />
+    <rect class="src" x="266" y="156" width="64" height="60" rx="8" />
+    <text class="src-t" x="298" y="180" text-anchor="middle">MACHINE</text>
+    <text class="src-t" x="298" y="196" text-anchor="middle">SIGNALS</text>
+    <text class="src-t" x="298" y="210" text-anchor="middle">(PLC)</text>
+    <line class="flow draw" x1="122" y1="516" x2="122" y2="548" marker-end="url(#arr-s)" />
+    <text class="sys" x="24" y="580">MES</text>
+    <text class="sys" x="24" y="604">SAP</text>
+    <text class="sys" x="24" y="628">HISTORIAN</text>
+    <text class="sys" x="24" y="652">YOUR IOT PLATFORM</text>
+  </svg>
+</div>

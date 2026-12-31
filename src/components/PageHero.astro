@@ -1,39 +1,37 @@
 ---
 interface Props {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
-  lead: string;
-  /** Crumbs after Home, the last one is the current page. */
-  crumbs: { name: string; path: string }[];
+  lead?: string;
+  crumbs?: { name: string; path: string }[];
+  dark?: boolean;
 }
-const { eyebrow, title, lead, crumbs } = Astro.props;
+const { eyebrow, title, lead, crumbs = [], dark = false } = Astro.props;
 ---
 
-<section class="page-hero">
+<section class:list={['page-hero', { dark }]}>
   <div class="wrap">
-    <nav aria-label="Breadcrumb">
-      <ol class="crumbs" style="list-style: none; padding: 0">
-        <li><a href="/">Home</a> <span aria-hidden="true">/</span></li>
-        {
-          crumbs.map((crumb, i) => (
-            <li>
-              {i < crumbs.length - 1 ? (
-                <>
-                  <a href={crumb.path}>{crumb.name}</a> <span aria-hidden="true">/</span>
-                </>
-              ) : (
-                <span aria-current="page">{crumb.name}</span>
-              )}
-            </li>
-          ))
-        }
-      </ol>
-    </nav>
-    <p class="eyebrow">{eyebrow}</p>
+    {
+      crumbs.length > 0 && (
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs" style="list-style: none; padding: 0">
+            <li><a href="/">Home</a> <span aria-hidden="true">/</span></li>
+            {crumbs.map((crumb, i) => (
+              <li>
+                {i < crumbs.length - 1 ? (
+                  <><a href={crumb.path}>{crumb.name}</a> <span aria-hidden="true">/</span></>
+                ) : (
+                  <span aria-current="page">{crumb.name}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
-    <p class="lead">{lead}</p>
-    <div class="btns">
-      <slot />
-    </div>
+    {lead && <p class="lead">{lead}</p>}
+    <div class="btns"><slot /></div>
   </div>
 </section>
