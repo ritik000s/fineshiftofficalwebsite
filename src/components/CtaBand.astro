@@ -1,17 +1,27 @@
 ---
 interface Props {
   dark?: boolean;
+  heading?: string;
+  line?: string;
+  label?: string;
+  href?: string;
 }
-const { dark = false } = Astro.props;
+const {
+  dark = false,
+  heading = 'Get a free feasibility check.',
+  line = 'Send photos of one station. We reply with what a camera can and cannot tell you there.',
+  label = 'Get a free feasibility check',
+  href = '/feasibility-check/',
+} = Astro.props;
 ---
 
 <section class:list={['sec-tight', { dark }]} aria-labelledby="cta-title">
   <div class="wrap">
     <div class="cta-band rv">
-      <h2 id="cta-title">Send us photos of one station.</h2>
-      <p>We reply with what a camera can and cannot tell you there. The check is free.</p>
+      <h2 id="cta-title">{heading}</h2>
+      <p>{line}</p>
       <div class="btns">
-        <a class="btn btn-light" href="/contact/">Send photos for a free check</a>
+        <a class="btn btn-light" href={href}>{label}</a>
       </div>
     </div>
   </div>

@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { company } from '../../data/site';
+
+const crumbs = [{ name: 'Feasibility check', path: '/feasibility-check/' }];
+const gets = [
+  'What a camera can measure there',
+  'What it cannot',
+  'The kit it would need',
+  'The next step, if there is one',
+];
+---
+
+<Base
+  title="Free vision AI feasibility check | Fineshift"
+  description="Send photos or a short video of one station. Within five working days we send a written note on what a camera can measure there, what it cannot and the next step."
+  crumbs={crumbs}
+>
+  <PageHero
+    eyebrow="FREE FEASIBILITY CHECK"
+    title="Get a free feasibility check."
+    lead="Send photos or a short video of one station. Within five working days we send a written note."
+    crumbs={crumbs}
+  >
+    <span class="flag">[FOUNDER: confirm the five-working-day promise and that the inbox is monitored]</span>
+  </PageHero>
+
+  <section class="sec" aria-labelledby="form-title">
+    <div class="wrap grid-2 feasibility">
+      <div class="rv">
+        <h2 id="form-title" class="sr-only">Send your enquiry</h2>
+        <LeadForm />
+      </div>
+      <aside class="rv side-panel" aria-labelledby="gets-title">
+        <h2 id="gets-title">What you get back</h2>
+        <ul class="check-list">
+          {gets.map((g) => <li>{g}</li>)}
+        </ul>
+        <h2 class="contact-h">Contact details</h2>
+        <ul class="contact-list">
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li><a href={company.phoneHref}>{company.phone}</a></li>
+          <li>{company.city}, India</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>

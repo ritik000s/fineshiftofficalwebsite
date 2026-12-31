@@ -1,0 +1,33 @@
+---
+// "From a camera frame to a fact." Blueprint section 17, one extra section for Home.
+// The left side is the plain frame. The right side is the same frame with the boxes, tags and event row.
+// Boxes and tags are drawn here, over the photo. They are not part of the image.
+const boxes = [
+  { left: '18%', top: '30%', w: '20%', h: '40%', tag: 'Panel' },
+  { left: '56%', top: '26%', w: '24%', h: '46%', tag: 'Person at station' },
+];
+const events = ['Job loaded', 'Spindle start', 'Stop', 'Job complete'];
+---
+
+<figure class="slider" data-slider style="--p: 50%">
+  <div class="slider-stage">
+    <img class="slider-base" src="/photos/ph_panel.webp" alt="Machine control panel in a plant" width="1235" height="821" loading="lazy" decoding="async" />
+    <div class="slider-over" aria-hidden="true">
+      <img src="/photos/ph_panel.webp" alt="" width="1235" height="821" loading="lazy" decoding="async" />
+      {
+        boxes.map((b) => (
+          <span class="box" style={`left:${b.left};top:${b.top};width:${b.w};height:${b.h}`}>
+            <em>{b.tag}</em>
+          </span>
+        ))
+      }
+      <ol class="event-row">
+        {events.map((e) => <li>{e}</li>)}
+      </ol>
+      <span class="sample-tag">SAMPLE DATA</span>
+    </div>
+    <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Compare the camera frame with the system's view" data-range />
+    <span class="slider-handle" aria-hidden="true"></span>
+  </div>
+  <figcaption class="small muted">Left: the camera frame. Right: the same frame with the events the system records. Representative image; sample events.</figcaption>
+</figure>

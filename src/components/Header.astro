@@ -1,22 +1,36 @@
 ---
 import { navLinks } from '../data/site';
 const here = Astro.url.pathname;
-const isCurrent = (href: string) => here === href || (href !== '/' && here.startsWith(href));
+const isCurrent = (href?: string) => !!href && (here === href || (href !== '/' && here.startsWith(href)));
+const groupCurrent = (children: { href: string }[]) => children.some((c) => isCurrent(c.href));
 ---
 
 <header class="hdr" id="top-bar">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Fineshift, home">
-      <img src="/fineshift-logo.png" alt="Fineshift" width="1006" height="230" />
+      <picture><source srcset="/fineshift-logo.webp" type="image/webp" /><img src="/fineshift-logo.png" alt="Fineshift" width="1006" height="230" /></picture>
     </a>
     <nav class="nav" id="main-nav" aria-label="Main">
       {
-        navLinks.map((link) => (
-          <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a>
-        ))
+        navLinks.map((item) =>
+          item.children ? (
+            <div class="grp" data-group>
+              <button class="grp-btn" type="button" aria-expanded="false" aria-current={groupCurrent(item.children) ? 'true' : undefined}>
+                {item.label}
+              </button>
+              <div class="sub">
+                {item.children.map((child) => (
+                  <a href={child.href} aria-current={isCurrent(child.href) ? 'page' : undefined}>{child.label}</a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+          ),
+        )
       }
     </nav>
-    <a class="btn btn-primary" href="/contact/">Send photos for a free check</a>
+    <a class="btn btn-primary" href="/feasibility-check/">Free feasibility check</a>
     <button class="menu-btn" type="button" id="menu-button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <span class="progress" aria-hidden="true" id="scroll-progress"></span>
   </div>

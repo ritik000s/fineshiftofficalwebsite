@@ -2,132 +2,254 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import FactsBar from '../components/FactsBar.astro';
-import PipelineDiagram from '../components/PipelineDiagram.astro';
 import NamesStrip from '../components/NamesStrip.astro';
-import WorkPanel from '../components/WorkPanel.astro';
+import Photo from '../components/Photo.astro';
+import CameraSlider from '../components/CameraSlider.astro';
+import RoleTabs from '../components/RoleTabs.astro';
+import Calculator from '../components/Calculator.astro';
+import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { customerLine, faq } from '../data/site';
+import { goals, industries, useCaseBySlug } from '../data/solutions';
 
-
-const useCases = [
-  { t: 'Productivity.', x: 'Run, idle and stop time per machine and shift. Stop reasons come from the controller signal, cross-checked by camera.' },
-  { t: 'Process.', x: 'Was each step done, in order, the right number of times?' },
-  { t: 'Quality.', x: 'Every part checked the same way. Doubtful ones go to a person.' },
-  { t: 'Safety.', x: 'PPE and restricted-zone alerts by zone, not by person.' },
-  { t: 'Records.', x: 'A photo record of each job, tied to work order and serial number.' },
+const modules = [
+  { t: 'FloorSight Edge', x: 'Cameras, lighting and an industrial PC at the station. The AI runs here.' },
+  { t: 'FloorSight Logic', x: 'Turns what the camera sees into events, then applies your plant’s rules.' },
+  { t: 'FloorSight Insight', x: 'Dashboards, alerts and reports, and the feed to MES, SAP and your historian.' },
 ];
-const fits = [
-  'You already run MES, SAP, a historian, perhaps your own IoT platform.',
+const flow = ['Capture', 'Data', 'AI', 'Logic', 'Output'];
+const engage = [
+  { t: 'Free feasibility check', x: 'You send photos and video; we send a written note on what a camera can and cannot measure there.' },
+  { t: 'Site trial', x: 'A short paid trial on your parts, in your lighting.' },
+  { t: 'First station', x: 'Installed, integrated and measured against acceptance criteria agreed in writing.' },
+  { t: 'Roll-out', x: 'The same job repeated across machines and plants as a template.' },
 ];
-const way = [
-  { t: 'Free photo and video check.', x: 'Send pictures of the station. We tell you what is feasible.' },
-  { t: 'Short paid site trial.', x: 'Your parts, your lighting, a written acceptance test.' },
-  { t: 'One station.', x: 'Built, integrated, handed over.' },
-  { t: 'Roll-out.', x: 'The same job on the next machine and plant.' },
+const compare = [
+  ['Who records it', 'The person doing the job', 'The machine controller', 'The system, automatically'],
+  ['What it captures', 'What gets written down', 'Machine on, off, alarm', 'Machine, job, person-at-station and material, together'],
+  ['Why a stop happened', 'Sometimes, from memory', 'Only if the controller knows', 'Seen and classified, with a photo'],
+  ['Older machines with no controller', 'Covered by hand', 'Not covered', 'Covered by camera'],
+  ['Proof', 'A signature', 'A signal log', 'A time-stamped photo record'],
 ];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
 ---
 
 <Base
-  title="Fineshift | Plant vision and AI built to run inside your plant"
-  description="Cameras and machine signals turned into productivity, quality and records. Designed to run fully inside your plant network and feed the systems you already run."
+  title="Fineshift | Vision AI for shop-floor productivity"
+  description="Cameras and machine signals turned into productivity, quality and safety figures. Designed to run inside your plant and feed the systems you already use."
+  schema={[faqSchema]}
 >
   <Hero />
-  <FactsBar />
-  <p class="small muted facts-note">Technology partners: GitLab, Snyk, Dynatrace, Atlassian, JFrog, Chainguard. Enterprise AI: Google, OpenAI, AWS.</p>
 
-  <section class="sec" aria-labelledby="how-title">
+  <section class="sec" aria-labelledby="customers-title">
     <div class="wrap">
       <div class="head rv">
-        <h2 id="how-title">From a camera frame to a number you can act on.</h2>
+        <h2 id="customers-title">Trusted by large enterprises</h2>
+        <p>{customerLine}</p>
       </div>
-      <div class="rv" style="margin-top: 56px">
-        <PipelineDiagram />
-      </div>
-      <div class="cols-3">
-        <article class="pillar-light rv"><h3>Capture and data.</h3><p>Video and machine signals become time-stamped events: start, stop, count, present, absent, defect.</p></article>
-        <article class="pillar-light rv"><h3>AI and logic.</h3><p>Models read the activity. Your plant’s rules decide what it means: job done, cycle time, stop reason, missed step.</p></article>
-        <article class="pillar-light rv"><h3>Output.</h3><p>Station and shift productivity, alerts, a daily brief, records with photos.</p></article>
-      </div>
-      <p class="link-row"><a class="link" href="/plant-vision-ai/">The full offering →</a></p>
+      <div class="rv" style="margin-top: 48px"><NamesStrip cols={6} /></div>
+      <div class="rv" style="margin-top: 56px"><FactsBar /></div>
     </div>
   </section>
 
-  <section class="sec bg-2" aria-labelledby="cases-title">
-    <div class="wrap">
-      <div class="head rv"><h2 id="cases-title">Five jobs a plant asks for first.</h2></div>
-      <ol class="cases rv">
-        {useCases.map((c, i) => (
-          <li><span class="num">{i + 1}</span><h3>{c.t}</h3><p>{c.x}</p></li>
-        ))}
-      </ol>
-      <p class="link-row"><a class="link" href="/use-cases/">All eight use cases →</a></p>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="fits-title">
+  <section class="sec bg-2" aria-labelledby="gap-title">
     <div class="wrap grid-2">
       <div class="rv">
-        <h2 id="fits-title">It adds to your platform. It does not replace it.</h2>
+        <p class="eyebrow">THE GAP</p>
+        <h2 id="gap-title">Machines report. Stations do not.</h2>
+        <p class="lead-text">Most lost time sits between the machines, where no sensor is looking.</p>
+        <ul class="gap-strip" aria-label="Shop-floor status">
+          <li class="ok">Machine: status known</li>
+          <li class="gap">Gap: waiting?</li>
+          <li class="ok">Machine: status known</li>
+          <li class="gap">Gap: waiting?</li>
+          <li class="ok">Machine: status known</li>
+        </ul>
       </div>
       <div class="rv">
-        <p class="lead-text">{fits[0]} Our system is built to publish to them over OPC UA, MQTT or REST. You get a new data source, not a second set of dashboards.</p>
-        <p class="link-row"><a class="link" href="/how-it-runs/">Integration and architecture →</a></p>
+        <Photo file="ph_floor" alt="Wide shop floor with machines running and parts waiting between them" />
       </div>
     </div>
   </section>
 
-  <section class="sec dark" aria-labelledby="inside-title">
+  <section class="sec" aria-labelledby="see-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="see-title">From a camera frame to a fact.</h2></div>
+      <div class="rv" style="margin-top: 48px"><CameraSlider /></div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="solutions-title">
     <div class="wrap">
       <div class="head rv">
-        <h2 id="inside-title">No internet. No cloud. Your data stays in the plant.</h2>
+        <p class="eyebrow">SOLUTIONS</p>
+        <h2 id="solutions-title">Three results. One platform.</h2>
+      </div>
+      <div class="cards-3 rv">
+        {
+          goals.map((g) => (
+            <article class="case-card">
+              <h3><a href={`/solutions/${g.slug}/`}>{g.name}</a></h3>
+              <p>{g.card}</p>
+              <ul class="links-list">
+                {g.useCases.map((slug) => (
+                  <li><a href={`/solutions/${g.slug}/${slug}/`}>{useCaseBySlug(slug)?.title}</a></li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="platform-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">THE PLATFORM</p>
+        <h2 id="platform-title">FloorSight: from camera to decision.</h2>
+        <p>One platform, three parts, installed inside your plant. <span class="flag">[FOUNDER: “FloorSight” is a working name. Confirm the name and check the trademark.]</span></p>
+      </div>
+      <div class="cols-3 rv" style="margin-top: 48px">
+        {modules.map((m) => (
+          <article class="pillar-light"><h3>{m.t}</h3><p>{m.x}</p></article>
+        ))}
+      </div>
+      <ol class="flow-row rv" aria-label="From capture to output">
+        {flow.map((f) => <li>{f}</li>)}
+      </ol>
+      <p class="link-row"><a class="link" href="/platform/">The platform in detail →</a></p>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="role-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">FOR YOUR ROLE</p>
+        <h2 id="role-title">One system. An answer for each of you.</h2>
+      </div>
+      <div class="rv" style="margin-top: 48px"><RoleTabs /></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">WHY CAMERAS AND SIGNALS TOGETHER</p>
+        <h2 id="compare-title">Three ways to know what happened.</h2>
+      </div>
+      <div class="table-scroll rv" style="margin-top: 48px">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Question</span></th>
+              <th scope="col">Manual log</th>
+              <th scope="col">Machine signals only</th>
+              <th scope="col" class="ours">Cameras + signals (FloorSight)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              compare.map(([q, a, b, c]) => (
+                <tr>
+                  <th scope="row">{q}</th>
+                  <td>{a}</td>
+                  <td>{b}</td>
+                  <td class="ours">{c}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="calc-title">
+    <div class="wrap grid-2">
+      <div class="rv">
+        <p class="eyebrow">LOST-TIME CALCULATOR</p>
+        <h2 id="calc-title">What does unrecorded lost time cost you?</h2>
+        <p class="lead-text">Enter your own figures. The result is your estimate, not a savings promise.</p>
+      </div>
+      <div class="rv"><Calculator /></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="industries-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">INDUSTRIES</p>
+        <h2 id="industries-title">Built for plants like yours.</h2>
+      </div>
+      <div class="cards-4 rv">
+        {
+          industries.map((i) => (
+            <article class="case-card">
+              <h3><a href={`/industries/${i.slug}/`}>{i.name}</a></h3>
+              <p>{i.headline}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="engage-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">HOW WE ENGAGE</p>
+        <h2 id="engage-title">One station first. Then repeat.</h2>
+      </div>
+      <ol class="cases four rv">
+        {engage.map((e, i) => (
+          <li><span class="num">{i + 1}</span><h3>{e.t}</h3><p>{e.x}</p></li>
+        ))}
+      </ol>
+      <p class="link-row"><a class="link" href="/engage/">How we engage →</a></p>
+    </div>
+  </section>
+
+  <section class="sec dark" aria-labelledby="security-title">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 id="security-title">Everything stays inside your plant.</h2>
       </div>
       <ul class="check-list rv">
-        <li>Designed to run on an edge PC or your own server, inside your network.</li>
-        <li>Nothing leaves the plant unless you choose to send it.</li>
-        <li>You own the hardware and the data.</li>
+        <li>Video and data never leave unless you send them.</li>
+        <li>Updates arrive as packages you approve.</li>
+        <li>Reports are by station, machine and zone, not by person.</li>
       </ul>
-      <div class="btns rv"><a class="btn btn-ghost" href="/how-it-runs/">How it runs →</a></div>
+      <div class="btns rv"><a class="btn btn-ghost" href="/security/">Security and deployment →</a></div>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="team-title">
-    <div class="wrap grid-2">
-      <div class="rv"><h2 id="team-title">AI, software and integration from one team.</h2></div>
-      <div class="rv">
-        <p class="lead-text">Our AI, data, platform and security engineers are in-house. Lighting, optics and machine-signal specialists are retained experts. Structures come from local fabricators. One team answers for the result.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec bg-2" aria-labelledby="way-title">
-    <div class="wrap">
-      <div class="head rv"><h2 id="way-title">Start small. Prove it on your parts.</h2></div>
-      <ol class="cases four rv">
-        {way.map((w, i) => (
-          <li><span class="num">{i + 1}</span><h3>{w.t}</h3><p>{w.x}</p></li>
-        ))}
-      </ol>
-      <p class="link-row"><a class="link" href="/how-we-work/">How we work →</a></p>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="work-title">
+  <section class="sec" aria-labelledby="floor-title">
     <div class="wrap">
       <div class="head rv">
-        <h2 id="work-title">What we are working on now.</h2>
-        <p>Each item is shown at its true stage. We publish results when they exist.</p>
+        <h2 id="floor-title">Built for real stations.</h2>
+        <p>Representative images of the stations we work on.</p>
       </div>
-      <div style="margin-top: 48px"><WorkPanel /></div>
+      <div class="mosaic rv">
+        <Photo file="ph_weldbay" alt="Welding bay with several workstations" size="large" />
+        <Photo file="ph_hook" alt="Crane hook carrying a load" size="small" />
+        <Photo file="ph_gauges" alt="Pressure gauges on a test rig" size="small" />
+      </div>
     </div>
   </section>
 
-  <section class="sec bg-2" aria-labelledby="track-title">
+  <section class="sec bg-2" aria-labelledby="faq-title">
     <div class="wrap">
-      <div class="head rv">
-        <h2 id="track-title">Since 2022, trusted with software that regulators watch.</h2>
-        <p>Fineshift began in secure software delivery for banks, insurers, fintech firms and enterprises in India.</p>
-      </div>
-      <div style="margin-top: 48px" class="rv"><NamesStrip /></div>
-      <p class="link-row"><a class="link" href="/software-devsecops/">About that business →</a></p>
+      <div class="head rv"><h2 id="faq-title">Frequently asked questions</h2></div>
+      <div class="rv" style="margin-top: 40px"><FaqList /></div>
     </div>
   </section>
 

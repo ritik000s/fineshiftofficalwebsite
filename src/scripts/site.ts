@@ -89,6 +89,68 @@ if (steps.length) {
   steps.forEach((step) => stepWatch.observe(step));
 }
 
+/* ---------- Header groups (Solutions, Industries) on touch screens ---------- */
+$$<HTMLButtonElement>('.grp-btn').forEach((button) => {
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    $$<HTMLButtonElement>('.grp-btn').forEach((other) => other.setAttribute('aria-expanded', 'false'));
+    button.setAttribute('aria-expanded', String(open));
+  });
+});
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element) || event.target.closest('.grp')) return;
+  $$<HTMLButtonElement>('.grp-btn').forEach((button) => button.setAttribute('aria-expanded', 'false'));
+});
+
+/* ---------- Role tabs (home page) ---------- */
+$$<HTMLElement>('[data-tabs]').forEach((group) => {
+  const tabs = $$<HTMLButtonElement>('[role="tab"]', group);
+  const panels = $$<HTMLElement>('[data-panel]', group);
+  const select = (tab: HTMLButtonElement, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.id !== tab.getAttribute('aria-controls');
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (event) => {
+      const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      const step = keys[event.key];
+      if (step === undefined) return;
+      event.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      if (next) select(next, true);
+    });
+  });
+});
+
+/* ---------- Lost-time calculator ---------- */
+$$<HTMLElement>('[data-calc]').forEach((calc) => {
+  const inputs = $$<HTMLInputElement>('[data-input]', calc);
+  const out = $<HTMLElement>('[data-result]', calc);
+  const update = () => {
+    const [machines, shifts, minutes, rate, days] = inputs.map((input) => Math.max(0, Number(input.value) || 0));
+    const yearly = (machines ?? 0) * (shifts ?? 0) * ((minutes ?? 0) / 60) * (rate ?? 0) * (days ?? 0);
+    if (out) out.textContent = Math.round(yearly).toLocaleString('en-IN');
+  };
+  inputs.forEach((input) => input.addEventListener('input', update));
+  update();
+});
+
+/* ---------- Camera frame slider ---------- */
+$$<HTMLElement>('[data-slider]').forEach((slider) => {
+  const range = $<HTMLInputElement>('[data-range]', slider);
+  const set = () => slider.style.setProperty('--p', `${range?.value ?? 50}%`);
+  range?.addEventListener('input', set);
+  set();
+});
+
 /* ---------- Contact form ---------- */
 const errorText =
   'Something went wrong. Please try again or email contact@fineshift.com.';
@@ -148,7 +210,7 @@ $$<HTMLFormElement>('[data-form]').forEach((form) => {
       });
       if (!response.ok) throw new Error(String(response.status));
       form.reset();
-      if (status) status.textContent = 'Thank you. An engineer will reply within one working day.';
+      if (status) status.textContent = 'Thank you. We will send a written note within five working days.';
     } catch {
       fail();
     }

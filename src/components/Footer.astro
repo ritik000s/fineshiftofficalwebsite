@@ -1,5 +1,6 @@
 ---
-import { navLinks } from '../data/site';
+import { company } from '../data/site';
+import { goals, industries } from '../data/solutions';
 const year = new Date().getFullYear();
 ---
 
@@ -7,27 +8,48 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <img class="brand" src="/fineshift-logo.png" alt="Fineshift" width="1006" height="230" loading="lazy" />
+        <picture><source srcset="/fineshift-logo.webp" type="image/webp" /><img class="brand" src="/fineshift-logo.png" alt="Fineshift" width="1006" height="230" loading="lazy" /></picture>
         <p>Fineshift Software Pvt Ltd, Pune. Since 2022.</p>
       </div>
       <div>
+        <h2 class="foot-h">Platform</h2>
         <ul>
-          {navLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-          <li><a href="/software-devsecops/">Software &amp; DevSecOps</a></li>
-          <li><a href="/contact/">Contact</a></li>
-          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/platform/">FloorSight platform</a></li>
+          <li><a href="/engage/">How we engage</a></li>
         </ul>
       </div>
       <div>
-        <address style="font-style: normal; display: grid; gap: 10px">
-          <span>Pune, India</span>
-          <a href="tel:+917758952973">+91 77589 52973</a>
-          <a href="mailto:contact@fineshift.com">contact@fineshift.com</a>
-        </address>
+        <h2 class="foot-h">Solutions</h2>
+        <ul>
+          {goals.map((g) => <li><a href={`/solutions/${g.slug}/`}>{g.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Industries</h2>
+        <ul>
+          {industries.map((i) => <li><a href={`/industries/${i.slug}/`}>{i.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Company</h2>
+        <ul>
+          <li><a href="/company/">Company</a></li>
+          <li><a href="/resources/">Resources</a></li>
+          <li><a href="/security/">Security and deployment</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
       </div>
     </div>
+    <div class="foot-contact">
+      <address style="font-style: normal; display: flex; flex-wrap: wrap; gap: 8px 28px">
+        <span>{company.city}, India</span>
+        <a href={company.phoneHref}>{company.phone}</a>
+        <a href={`mailto:${company.email}`}>{company.email}</a>
+        <a href="/feasibility-check/">Get a free feasibility check</a>
+      </address>
+    </div>
     <div class="foot-legal">
-      <span>© {year} Fineshift Software Pvt Ltd. CIN: U72501PN2022PTC210340</span>
+      <span>© {year} {company.legalName}. CIN: {company.cin}</span>
     </div>
   </div>
 </footer>

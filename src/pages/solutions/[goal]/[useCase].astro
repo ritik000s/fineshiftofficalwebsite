@@ -1,0 +1,98 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import Photo from '../../../components/Photo.astro';
+import { goals, useCases, industries } from '../../../data/solutions';
+
+export function getStaticPaths() {
+  return useCases.map((u) => ({
+    params: { goal: u.goal, useCase: u.slug },
+    props: { u },
+  }));
+}
+
+const { u } = Astro.props;
+const goal = goals.find((g) => g.slug === u.goal)!;
+const fits = u.industries.map((slug) => industries.find((i) => i.slug === slug)!);
+const crumbs = [
+  { name: goal.name, path: `/solutions/${goal.slug}/` },
+  { name: u.title, path: `/solutions/${goal.slug}/${u.slug}/` },
+];
+const rows = [
+  { label: 'SEES', text: u.sees },
+  { label: 'LOGIC', text: u.logic },
+  { label: 'YOU GET', text: u.gets },
+];
+---
+
+<Base
+  title={`${u.title} | Fineshift`}
+  description={`${u.promise} ${u.sees}, read by cameras and machine signals, run inside your plant.`}
+  crumbs={crumbs}
+>
+  <PageHero eyebrow={goal.name.toUpperCase()} title={u.title} lead={u.promise} crumbs={crumbs}>
+    <a class="btn btn-primary" href="/feasibility-check/">Check this station free</a>
+  </PageHero>
+
+  <section class="sec" aria-labelledby="rows-title">
+    <div class="wrap">
+      <h2 id="rows-title" class="sr-only">How it works</h2>
+      <dl class="uc-rows rv">
+        {
+          rows.map((r) => (
+            <div class:list={['uc-row', { gets: r.label === 'YOU GET' }]}>
+              <dt>{r.label}</dt>
+              <dd>{r.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  {
+    u.photo && (
+      <section class="sec bg-2" aria-label="Representative image">
+        <div class="wrap">
+          <div class="rv"><Photo file={u.photo.file} alt={u.photo.alt} /></div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="sec" aria-labelledby="limits-title">
+    <div class="wrap grid-2">
+      <div class="rv"><h2 id="limits-title">What this will not tell you</h2></div>
+      <div class="rv">
+        {
+          u.limit ? (
+            <p class="lead-text">{u.limit}</p>
+          ) : (
+            <p class="lead-text flag">[FOUNDER: one honest limits line for this use case, to be supplied]</p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="fits-title">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 id="fits-title">Plants where this fits</h2>
+      </div>
+      <div class="cards-3 rv">
+        {
+          fits.map((i) => (
+            <article class="case-card">
+              <h3><a href={`/industries/${i.slug}/`}>{i.name}</a></h3>
+              <p>{i.headline}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Check this station free." />
+</Base>

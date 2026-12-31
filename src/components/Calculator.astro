@@ -1,0 +1,30 @@
+---
+// Lost-time calculator. Defaults from blueprint section 5. The formula is shown beside the result.
+const inputs = [
+  { id: 'calc-machines', label: 'Machines or stations', value: 10, min: 1 },
+  { id: 'calc-shifts', label: 'Shifts per day', value: 2, min: 1 },
+  { id: 'calc-minutes', label: 'Unrecorded lost minutes per shift per machine', value: 30, min: 0 },
+  { id: 'calc-rate', label: 'Cost of one machine-hour in ₹', value: 1500, min: 0 },
+  { id: 'calc-days', label: 'Working days per year', value: 300, min: 1 },
+];
+---
+
+<div class="calc" data-calc>
+  <div class="calc-inputs">
+    {
+      inputs.map((i) => (
+        <label for={i.id}>
+          {i.label}
+          <input id={i.id} type="number" inputmode="numeric" min={i.min} value={i.value} data-input />
+        </label>
+      ))
+    }
+  </div>
+  <div class="calc-result" aria-live="polite">
+    <p class="calc-big">About <span class="rupees">₹ <span data-result>0</span></span> a year</p>
+    <p>of machine time that no report explains.</p>
+  </div>
+  <p class="calc-formula small muted">
+    Formula: machines × shifts × lost minutes ÷ 60 × cost per hour × working days. Your figures, your estimate. It is not a savings promise.
+  </p>
+</div>

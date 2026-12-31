@@ -1,0 +1,14 @@
+---
+interface Props {
+  file: string;
+  alt: string;
+  size?: 'large' | 'small';
+  caption?: string;
+}
+const { file, alt, size = 'large', caption = 'Representative image.' } = Astro.props;
+---
+
+<figure class:list={['photo', size]}>
+  <img src={`/photos/${file}.webp`} alt={alt} width="1235" height="821" loading="lazy" decoding="async" />
+  <figcaption class="small muted">{caption}</figcaption>
+</figure>

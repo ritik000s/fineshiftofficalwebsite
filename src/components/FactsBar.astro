@@ -1,7 +1,13 @@
 ---
-const facts = ['PUNE, INDIA', 'SINCE 2022', 'ABOUT 60 PEOPLE', '60+ GITLAB IMPLEMENTATIONS', 'SELF-FUNDED'];
+import { facts } from '../data/site';
 ---
 
 <ul class="facts-bar" aria-label="Company facts">
-  {facts.map((fact) => <li>{fact}</li>)}
+  {facts.map((fact) => (
+    <li>
+      <strong>{fact.value}</strong>
+      <span>{fact.label}</span>
+    </li>
+  ))}
 </ul>
+<p class="small muted facts-note">[FOUNDER TO CONFIRM: all four facts before launch]</p>
