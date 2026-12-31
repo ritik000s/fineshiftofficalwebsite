@@ -1,8 +1,8 @@
 ---
 ---
 
-<form class="form" data-form data-kind="contact" data-endpoint="" novalidate>
-  <label>Full name <input name="name" type="text" autocomplete="name" required /></label>
+<form class="form" data-form data-kind="feasibility-check" data-endpoint="" novalidate>
+  <label>Name <input name="name" type="text" autocomplete="name" required /></label>
   <label>Work email <input name="email" type="email" autocomplete="email" required /></label>
   <label>Phone <input name="phone" type="tel" autocomplete="tel" /></label>
   <label>Company <input name="company" type="text" autocomplete="organization" required /></label>
@@ -10,10 +10,12 @@
     Role
     <select name="role" required>
       <option value="">Select</option>
-      <option>Digital / IT</option>
-      <option>Plant / Operations</option>
+      <option>Plant or production</option>
       <option>Quality</option>
       <option>Safety</option>
+      <option>Maintenance</option>
+      <option>Management</option>
+      <option>IT or digital</option>
       <option>Other</option>
     </select>
   </label>
@@ -25,7 +27,7 @@
   <label class="full">
     Photos or video
     <input name="files" type="file" multiple accept=".jpg,.jpeg,.png,.mp4,.pdf" data-files />
-    <span class="small muted">Up to 5 files, 25 MB each; jpg, png, mp4, pdf. Please leave out faces and confidential drawings.</span>
+    <span class="small muted">Up to 5 files, 25 MB each. Please leave out faces and confidential drawings.</span>
   </label>
   <label class="consent full">
     <input name="consent" type="checkbox" required />

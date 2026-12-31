@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const crumbs = [{ name: 'Security and deployment', path: '/security/' }];
+const boundary = ['Cameras', 'Edge PC', 'Your server', 'Your systems'];
+const points = [
+  { t: 'Data', x: 'Video is processed at the station; only events and selected photos are stored, for a period you set.' },
+  { t: 'Access', x: 'Role-based logins on your network; no outside access unless you open it.' },
+  { t: 'Updates', x: 'Delivered as packages your team approves and installs.' },
+];
+---
+
+<Base
+  title="Security and deployment inside your plant | Fineshift"
+  description="How Fineshift keeps data inside your plant: processing at the station, role-based access on your network, updates you approve, and reports by station, not by person."
+  crumbs={crumbs}
+>
+  <PageHero eyebrow="SECURITY AND DEPLOYMENT" title="Everything stays inside your plant." crumbs={crumbs}>
+    <a class="btn btn-primary" href="/feasibility-check/">Get a free feasibility check</a>
+  </PageHero>
+
+  <section class="sec" aria-labelledby="boundary-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="boundary-title">The plant boundary</h2></div>
+      <ol class="flow-row rv" aria-label="What runs inside the plant">
+        {boundary.map((b) => <li>{b}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="points-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="points-title">Data, access and updates</h2></div>
+      <div class="cols-3 rv">
+        {points.map((p) => <article class="pillar-light"><h3>{p.t}</h3><p>{p.x}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="people-title">
+    <div class="wrap grid-2">
+      <div class="rv"><h2 id="people-title">Privacy of people on the floor</h2></div>
+      <div class="rv">
+        <p class="lead-text">Reports are by station, machine and zone. Faces can be masked.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="cert-title">
+    <div class="wrap grid-2">
+      <div class="rv"><h2 id="cert-title">Certifications</h2></div>
+      <div class="rv">
+        <p class="lead-text flag">[FOUNDER: list only the certifications Fineshift holds, or remove this block]</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

@@ -1,0 +1,73 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import Photo from '../../../components/Photo.astro';
+import { roles } from '../../../data/site';
+import { goals, useCases } from '../../../data/solutions';
+
+export function getStaticPaths() {
+  return goals.map((goal) => ({ params: { goal: goal.slug }, props: { goal } }));
+}
+
+const { goal } = Astro.props;
+const crumbs = [{ name: goal.name, path: `/solutions/${goal.slug}/` }];
+const goalUseCases = goal.useCases.map((slug) => useCases.find((u) => u.slug === slug)!);
+const goalRoles = goal.roles.map((id) => roles.find((r) => r.id === id)!);
+---
+
+<Base
+  title={goal.seoTitle}
+  description={`${goal.lead} Cameras and machine signals, run inside your plant, feed a record you can check.`}
+  crumbs={crumbs}
+>
+  <PageHero eyebrow="SOLUTIONS" title={goal.h1} lead={goal.lead} crumbs={crumbs}>
+    <a class="btn btn-primary" href="/feasibility-check/">Get a free feasibility check</a>
+  </PageHero>
+
+  <section class="sec" aria-labelledby="cases-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="cases-title">Use cases</h2></div>
+      <div class="cards-3 rv">
+        {
+          goalUseCases.map((u) => (
+            <article class="case-card">
+              <h3><a href={`/solutions/${goal.slug}/${u.slug}/`}>{u.title}</a></h3>
+              <p>{u.promise}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="photo-title">
+    <div class="wrap grid-2">
+      <div class="rv"><Photo file={goal.photo} alt={goal.photoAlt} /></div>
+      <div class="rv">
+        <h2 id="photo-title">{goal.card}</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="role-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="role-title">For your role</h2></div>
+      <div class="cards-3 rv">
+        {
+          goalRoles.map((r) => (
+            <article class="case-card">
+              <h3>{r.tab}</h3>
+              <p class="role-q">“{r.question}”</p>
+              <ul class="check-list">
+                {r.gets.map((g) => <li>{g}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

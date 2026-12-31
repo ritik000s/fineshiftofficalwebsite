@@ -1,0 +1,21 @@
+---
+import { faq } from '../data/site';
+interface Props {
+  id?: string;
+}
+const { id = 'faq' } = Astro.props;
+---
+
+<div class="faq" id={id}>
+  {
+    faq.map((item, i) => (
+      <details open={i === 0 ? true : undefined}>
+        <summary>{item.q}</summary>
+        <p>
+          {item.a}
+          {item.founder && <span class="flag"> [FOUNDER: {item.founder}]</span>}
+        </p>
+      </details>
+    ))
+  }
+</div>

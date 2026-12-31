@@ -1,11 +1,18 @@
 ---
-import { customerQualifier, customerNames } from '../data/site';
-// The qualifier and the names are one component. They never appear apart.
+import { customers } from '../data/site';
+interface Props {
+  /** Columns on wide screens: 6 for the home row, 4 for the company grid. */
+  cols?: 4 | 6;
+}
+const { cols = 6 } = Astro.props;
 ---
 
-<div class="names">
-  <p class="qualifier">{customerQualifier}</p>
-  <ul class="names-grid">
-    {customerNames.map((name) => <li>{name}</li>)}
-  </ul>
-</div>
+<ul class:list={['logo-grid', `cols-${cols}`]} aria-label="Enterprise customers">
+  {
+    customers.map((c) => (
+      <li>
+        <img src={`/logos/${c.file}`} alt={c.name} width="236" height="113" loading="lazy" decoding="async" />
+      </li>
+    ))
+  }
+</ul>

@@ -1,24 +1,28 @@
 ---
 import PipelineDiagram from './PipelineDiagram.astro';
+const ticks = ['Runs inside your plant', 'Works with the machines you have', 'Feeds the systems you use'];
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-two">
     <div class="hero-text">
-      <p class="eyebrow hero-in">PLANT VISION &amp; AI</p>
-      <h1 id="hero-title" class="hero-in" style="--d: 0.08s">Know what every station did this shift.</h1>
+      <p class="eyebrow hero-in">VISION AND AI FOR THE PLANT FLOOR</p>
+      <h1 id="hero-title" class="hero-in" style="--d: 0.08s">Every station. Every shift. Measured.</h1>
       <p class="hero-lead hero-in" style="--d: 0.16s">
-        We turn cameras and machine signals into productivity figures, quality checks and records with photo proof.
-        Designed to run entirely inside your plant network.
+        Fineshift turns cameras and machine signals into productivity, quality and safety figures your whole plant can trust.
       </p>
       <div class="btns hero-in" style="--d: 0.24s">
-        <a class="btn btn-primary" href="/contact/">Send photos for a free check</a>
-        <a class="btn btn-ghost" href="/plant-vision-ai/">See how it works</a>
+        <a class="btn btn-primary" href="/feasibility-check/">Get a free feasibility check</a>
+        <a class="btn btn-ghost" href="/platform/">See the platform</a>
       </div>
+      <ul class="ticks hero-in" style="--d: 0.3s">
+        {ticks.map((t) => <li>{t}</li>)}
+      </ul>
     </div>
-    <div class="hero-in" style="--d: 0.2s">
+    <figure class="hero-in" style="--d: 0.2s">
       <PipelineDiagram />
-    </div>
+      <figcaption class="small muted">Illustration</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -36,6 +40,22 @@ import PipelineDiagram from './PipelineDiagram.astro';
       opacity: 1;
       transform: none;
     }
+  }
+  .ticks {
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .ticks li::before {
+    content: '✓';
+    color: var(--orange-deep);
+    margin-right: 8px;
+    font-weight: 700;
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-in {

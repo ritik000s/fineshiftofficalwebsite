@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+
+const crumbs = [{ name: 'Platform', path: '/platform/' }];
+const modules = [
+  { t: 'FloorSight Edge', x: 'Cameras, lighting and an industrial PC at the station. The AI runs here.' },
+  { t: 'FloorSight Logic', x: 'Turns what the camera sees into events, then applies your plant’s rules.' },
+  { t: 'FloorSight Insight', x: 'Dashboards, alerts and reports, and the feed to MES, SAP and your historian.' },
+];
+const layers = ['Capture', 'Machine signals', 'Edge compute', 'AI models', 'Events and rules', 'Integration'];
+const connects = ['OPC UA', 'MQTT', 'REST', 'Modbus', 'MES', 'SAP', 'Historian', 'IoT platform'];
+const floor = ['Glare', 'Coolant and chips', 'A knocked camera', 'New variants', 'Drift over months', 'Operator trust'];
+const events = ['Job loaded', 'Spindle start', 'Stop', 'Job complete'];
+---
+
+<Base
+  title="FloorSight platform | Fineshift"
+  description="FloorSight: cameras, machine signals, AI and your plant rules in one system you own. Runs inside your plant and feeds the systems you already use."
+  crumbs={crumbs}
+>
+  <PageHero
+    eyebrow="PLATFORM"
+    title="FloorSight: the platform behind every station."
+    lead="Cameras, machine signals, AI and your plant rules in one system you own."
+    crumbs={crumbs}
+  >
+    <a class="btn btn-primary" href="/feasibility-check/">Get a free feasibility check</a>
+  </PageHero>
+
+  <section class="sec" aria-labelledby="modules-title">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 id="modules-title">Three parts, installed inside your plant.</h2>
+        <p>FloorSight is a working name. <span class="flag">[FOUNDER: confirm the name and check the trademark.]</span></p>
+      </div>
+      <div class="cols-3 rv" style="margin-top: 48px">
+        {modules.map((m) => (
+          <article class="pillar-light"><h3>{m.t}</h3><p>{m.x}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="flow-title">
+    <div class="wrap grid-2">
+      <div class="rv">
+        <h2 id="flow-title">Capture, data, AI, logic, output.</h2>
+        <p class="lead-text">Video and machine signals become events. Your rules decide what the events mean.</p>
+        <ul class="event-list" aria-label="Sample events (sample data)">
+          {events.map((e) => <li>{e}</li>)}
+        </ul>
+        <p class="small muted">Sample data</p>
+      </div>
+      <div class="rv"><Photo file="ph_spindle" alt="Cutting tool working on a metal part" /></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="hood-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="hood-title">Under the hood</h2></div>
+      <ol class="layers rv">
+        {layers.map((l, i) => <li><span class="num">{i + 1}</span>{l}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="connects-title">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 id="connects-title">It feeds the platform you already run.</h2>
+        <p>We add a data source. We do not replace your systems.</p>
+      </div>
+      <ul class="tiles rv" aria-label="Standards and systems">
+        {connects.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="screen-title">
+    <div class="wrap grid-2">
+      <div class="rv">
+        <h2 id="screen-title">A shift dashboard, sample data.</h2>
+        <p class="lead-text">The questions the dashboard is built to answer:</p>
+        <ul class="check-list">
+          <li>Where did the shift go?</li>
+          <li>Which stops keep repeating?</li>
+          <li>Are zone rules followed?</li>
+        </ul>
+      </div>
+      <div class="rv">
+        <div class="screen-sketch wide" aria-hidden="true">
+          <p class="sketch-tag">SAMPLE DATA · SHIFT DASHBOARD</p>
+          <div class="sketch-bars"><span style="--w: 90%"></span><span style="--w: 58%"></span><span style="--w: 72%"></span><span style="--w: 34%"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="floor-title">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 id="floor-title">Built for the floor</h2>
+      </div>
+      <ul class="tiles rv" aria-label="Floor conditions">
+        {floor.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

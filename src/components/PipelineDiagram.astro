@@ -31,13 +31,13 @@ const ys = [56, 156, 256, 356, 456];
     <text class="zone" x="40" y="72">INSIDE THE PLANT NETWORK</text>
     {steps.map((name, i) => (
       <g class:list={['node', { hot: highlight === i + 1 }]} data-box={i + 1}>
-        <rect x={xs[i]} y={Y} width={W} height={H} rx="10" />
-        <text class="n" x={xs[i] + 14} y={Y + 30}>{`0${i + 1}`}</text>
-        <text class="t" x={xs[i] + 14} y={Y + 72}>{name}</text>
+        <rect x={xs[i]!} y={Y} width={W} height={H} rx="10" />
+        <text class="n" x={xs[i]! + 14} y={Y + 30}>{`0${i + 1}`}</text>
+        <text class="t" x={xs[i]! + 14} y={Y + 72}>{name}</text>
       </g>
     ))}
     {xs.slice(0, 4).map((x, i) => (
-      <line class="flow draw" x1={x + W} y1={Y + H / 2} x2={xs[i + 1]} y2={Y + H / 2} marker-end="url(#arr-w)" />
+      <line class="flow draw" x1={x + W} y1={Y + H / 2} x2={xs[i + 1]!} y2={Y + H / 2} marker-end="url(#arr-w)" />
     ))}
     <path class="branch" d="M260 318 V230" />
     <rect class="src" x="160" y="318" width="200" height="40" rx="8" />
@@ -59,9 +59,9 @@ const ys = [56, 156, 256, 356, 456];
     <text class="zone" x="24" y="36">INSIDE THE PLANT NETWORK</text>
     {steps.map((name, i) => (
       <g class:list={['node', { hot: highlight === i + 1 }]} data-box={i + 1}>
-        <rect x={BX} y={ys[i]} width={BW} height={BH} rx="10" />
-        <text class="n" x={BX + 12} y={ys[i] + 22}>{`0${i + 1}`}</text>
-        <text class="t" x={BX + 12} y={ys[i] + 48}>{name}</text>
+        <rect x={BX} y={ys[i]!} width={BW} height={BH} rx="10" />
+        <text class="n" x={BX + 12} y={ys[i]! + 22}>{`0${i + 1}`}</text>
+        <text class="t" x={BX + 12} y={ys[i]! + 48}>{name}</text>
       </g>
     ))}
     {ys.slice(0, 4).map((y, i) => (

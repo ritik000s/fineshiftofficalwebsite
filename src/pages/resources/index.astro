@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Calculator from '../../components/Calculator.astro';
+import FaqList from '../../components/FaqList.astro';
+import { faq } from '../../data/site';
+
+const crumbs = [{ name: 'Resources', path: '/resources/' }];
+const articles = [
+  'Why machine signals alone miss half the lost time',
+  'What a camera can and cannot measure on a shop floor',
+  'How to pick the first station for a vision project',
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Base
+  title="Resources: lost-time calculator, FAQ, articles | Fineshift"
+  description="A lost-time calculator with its formula shown, answers to common questions about cameras, deployment and pricing, and founder-written articles on vision AI for plants."
+  crumbs={crumbs}
+  schema={[faqSchema]}
+>
+  <PageHero eyebrow="RESOURCES" title="Resources for plant teams" crumbs={crumbs} />
+
+  <section class="sec" aria-labelledby="calc-title">
+    <div class="wrap grid-2">
+      <div class="rv">
+        <p class="eyebrow">LOST-TIME CALCULATOR</p>
+        <h2 id="calc-title">What does unrecorded lost time cost you?</h2>
+      </div>
+      <div class="rv"><Calculator /></div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="faq-title">Frequently asked questions</h2></div>
+      <div class="rv" style="margin-top: 40px"><FaqList id="faq-full" /></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="articles-title">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 id="articles-title">Articles</h2>
+        <p>Written by the founder. <span class="flag">[FOUNDER: articles not yet published]</span></p>
+      </div>
+      <ol class="cases three rv">
+        {articles.map((a, i) => <li><span class="num">{i + 1}</span><h3>{a}</h3></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="lab-title">
+    <div class="wrap">
+      <div class="panel-teal rv">
+        <h2 id="lab-title">Lab demonstrations</h2>
+        <p>Added when they are ready. Each one is labelled “lab demonstration”, with its set-up and limits shown.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

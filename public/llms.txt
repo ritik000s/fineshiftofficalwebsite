@@ -1,16 +1,28 @@
 # Fineshift Software
 
-> Fineshift Software Pvt Ltd, Pune. Since 2022.
+> Fineshift Software Pvt Ltd, Pune. Since 2022. Vision AI for shop-floor productivity, quality and safety.
 
-Plant vision and AI: cameras and machine signals turned into productivity figures, quality checks and records with photo proof. Designed to run fully inside the plant network and feed the systems a plant already runs.
+Cameras and machine signals turned into productivity, quality and safety figures. Designed to run inside your plant network and feed the systems you already run. No internet and no cloud are needed: the system runs on a PC inside the plant. Reports are by station, machine, zone and shift, not by individual worker.
 
 ## Pages
 
-- [Home](https://fineshift.com/): what we do
-- [Plant Vision & AI](https://fineshift.com/plant-vision-ai/): the five steps from camera to report
-- [Use cases](https://fineshift.com/use-cases/): eight plant use cases
-- [How it runs](https://fineshift.com/how-it-runs/): designed to run inside the plant network
-- [How we work](https://fineshift.com/how-we-work/): free check, paid site trial, one station, roll-out
+- [Home](https://fineshift.com/): what Fineshift does, the gap between machines and stations, the platform, industries and how we engage
+- [FloorSight platform](https://fineshift.com/platform/): FloorSight Edge, Logic and Insight; works with OPC UA, MQTT, REST, MES, SAP and historians
+- [Productivity](https://fineshift.com/solutions/productivity/): machine and welding bay productivity
+- [Quality](https://fineshift.com/solutions/quality/): process-step compliance, assembly completeness, leak-test record
+- [Safety](https://fineshift.com/solutions/safety/): PPE and safety zone checks, reported by zone
+- [Heavy engineering and fabrication](https://fineshift.com/industries/heavy-engineering-fabrication/)
+- [Auto and engineering components](https://fineshift.com/industries/auto-engineering-components/)
+- [Process equipment](https://fineshift.com/industries/process-equipment/)
+- [Packaging and filling](https://fineshift.com/industries/packaging-filling/)
+- [How we engage](https://fineshift.com/engage/): feasibility check, site trial, first station, roll-out
+- [Security and deployment](https://fineshift.com/security/): data, access, updates and people inside the plant
+- [Resources](https://fineshift.com/resources/): lost-time calculator, FAQ, articles
 - [Company](https://fineshift.com/company/): Pune, founded 2022
-- [Software & DevSecOps](https://fineshift.com/software-devsecops/): secure software delivery since 2022
-- [Contact](https://fineshift.com/contact/): send photos for a free check
+- [Free feasibility check](https://fineshift.com/feasibility-check/): send photos or a short video of one station
+
+## Contact
+
+- Email: contact@fineshift.com
+- Phone: +91 77589 52973
+- Location: Pune, India

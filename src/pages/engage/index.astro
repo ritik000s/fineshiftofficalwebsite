@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const crumbs = [{ name: 'How we engage', path: '/engage/' }];
+const steps = [
+  { t: 'Free feasibility check', x: 'You send photos and video; we send a written note on what a camera can and cannot measure there.' },
+  { t: 'Site trial', x: 'A short paid trial on your parts, in your lighting.' },
+  { t: 'First station', x: 'Installed, integrated and measured against acceptance criteria agreed in writing.' },
+  { t: 'Roll-out', x: 'The same job repeated across machines and plants as a template.' },
+];
+const pricing = ['A one-time set-up fee', 'A yearly support contract with written contents', 'Cameras and PC bought by you at cost'];
+const declines = [
+  'Jobs where the camera cannot see the thing to be judged.',
+  'Jobs needing accuracy we cannot demonstrate in a trial.',
+  'Ranking individual operators.',
+  'Roll-outs without a first proven station.',
+];
+const skills = ['Vision AI', 'Cameras and optics', 'Lighting', 'Machine signals', 'Edge and platform', 'Data engineering', 'SAP and MES integration', 'Security and delivery'];
+---
+
+<Base
+  title="How we engage: proof on your parts | Fineshift"
+  description="One station first, then repeat. Free feasibility check, a paid site trial, a first station measured against written acceptance criteria, then roll-out."
+  crumbs={crumbs}
+>
+  <PageHero
+    eyebrow="HOW WE ENGAGE"
+    title="Proof on your parts before any roll-out."
+    lead="One station first. Then repeat."
+    crumbs={crumbs}
+  >
+    <a class="btn btn-primary" href="/feasibility-check/">Get a free feasibility check</a>
+  </PageHero>
+
+  <section class="sec" aria-labelledby="journey-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="journey-title">Four steps</h2></div>
+      <ol class="cases four rv">
+        {steps.map((s, i) => (
+          <li><span class="num">{i + 1}</span><h3>{s.t}</h3><p>{s.x}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="accept-title">
+    <div class="wrap grid-2">
+      <div class="rv">
+        <p class="eyebrow">ACCEPTANCE</p>
+        <h2 id="accept-title">Agreed in writing before the first station.</h2>
+      </div>
+      <div class="rv">
+        <p class="lead-text">Before the first station, we agree in writing what will be measured, against what baseline, and what counts as a pass.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="pricing-title">
+    <div class="wrap grid-2">
+      <div class="rv">
+        <p class="eyebrow">PRICING</p>
+        <h2 id="pricing-title">How pricing works <span class="flag">[FOUNDER: approve this structure before launch]</span></h2>
+      </div>
+      <div class="rv">
+        <ul class="check-list">
+          {pricing.map((p) => <li>{p}</li>)}
+        </ul>
+        <p class="lead-text">You get a fixed quote after the feasibility check.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-2" aria-labelledby="decline-title">
+    <div class="wrap grid-2">
+      <div class="rv"><h2 id="decline-title">What we decline</h2></div>
+      <div class="rv">
+        <ul class="check-list">
+          {declines.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="head rv">
+        <p class="eyebrow">SKILLS</p>
+        <h2 id="skills-title">What the team covers</h2>
+      </div>
+      <ul class="tiles rv" aria-label="Skills">
+        {skills.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

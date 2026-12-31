@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Photo from '../../components/Photo.astro';
+import { industries, useCaseBySlug } from '../../data/solutions';
+
+export function getStaticPaths() {
+  return industries.map((i) => ({ params: { slug: i.slug }, props: { i } }));
+}
+
+const { i } = Astro.props;
+const crumbs = [{ name: i.name, path: `/industries/${i.slug}/` }];
+const cases = i.useCases.map((slug) => useCaseBySlug(slug)!);
+---
+
+<Base
+  title={`${i.name} | Fineshift`}
+  description={`${i.headline} Vision AI and machine signals for ${i.name.toLowerCase()}, run inside your plant.`}
+  crumbs={crumbs}
+>
+  <PageHero eyebrow={i.name.toUpperCase()} title={i.headline} crumbs={crumbs}>
+    <a class="btn btn-primary" href="/feasibility-check/">Get a free feasibility check</a>
+  </PageHero>
+
+  {
+    i.photo && (
+      <section class="sec" aria-label="Representative image">
+        <div class="wrap">
+          <div class="rv"><Photo file={i.photo.file} alt={i.photo.alt} /></div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="sec bg-2" aria-labelledby="stations-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="stations-title">Typical stations</h2></div>
+      <ul class="tiles rv" aria-label="Typical stations">
+        {i.stations.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="fit-title">
+    <div class="wrap">
+      <div class="head rv"><h2 id="fit-title">Use cases that fit</h2></div>
+      <div class="cards-3 rv">
+        {
+          cases.map((c) => (
+            <article class="case-card">
+              <h3><a href={`/solutions/${c.goal}/${c.slug}/`}>{c.title}</a></h3>
+              <p>{c.promise}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
