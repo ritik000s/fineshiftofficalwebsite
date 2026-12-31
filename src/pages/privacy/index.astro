@@ -1,39 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { company } from '../../data/site';
-
-const crumbs = [{ name: 'Privacy notice', path: '/privacy/' }];
+import PageHero from '../../components/PageHero.astro';
 ---
 
-<!-- DRAFT: needs review by Fineshift's legal reviewer before launch. Written with the DPDP Act 2023 in mind. -->
-<Base title="Privacy notice | Fineshift" description="What Fineshift collects through this website, why, and your rights under India's Digital Personal Data Protection Act, 2023." crumbs={crumbs}>
-  <section class="page-hero" style="padding-bottom: 20px">
+<Base
+  title="Privacy | Fineshift"
+  description="Fineshift privacy."
+  crumbs={[{ name: 'Privacy', path: '/privacy/' }]}
+>
+  <PageHero title="Privacy" crumbs={[{ name: 'Privacy', path: '/privacy/' }]} />
+  <section class="sec">
     <div class="wrap">
-      <nav aria-label="Breadcrumb">
-        <ol class="crumbs" style="list-style: none; padding: 0"><li><a href="/">Home</a> <span aria-hidden="true">/</span></li><li><span aria-current="page">Privacy notice</span></li></ol>
-      </nav>
-      <h1>Privacy notice</h1>
-      <p class="lead">Draft for legal review. <span class="tag">Draft</span></p>
-    </div>
-  </section>
-  <section class="legal">
-    <div class="wrap" style="max-width: 820px">
-      <h2>Who we are</h2>
-      <p>{company.legalName}, Pune, India, runs this website. You can write to us through the contact page.</p>
-      <h2>What we collect</h2>
-      <p>We collect only what you type into the two forms: name, work email, company, role or where your orders wait, and an optional phone number. The site also records the page you came from, the referring site, the campaign tags in the address and the time you agreed to be contacted.</p>
-      <p>We do not ask you to upload files or company data. This website sets no tracking cookies.</p>
-      <h2>Why we use it</h2>
-      <p>To reply to your request, to prepare a Cash X-ray if you asked for one, and to keep a record of that request.</p>
-      <h2>How long we keep it</h2>
-      <p>[Retention period: Amit to confirm]</p>
-      <h2>Who sees it</h2>
-      <p>People at Fineshift who reply to you. Requests are passed to our lead system only through a server-side function. [Lead system and processor: to confirm]</p>
-      <h2>Your rights</h2>
-      <p>Under the Digital Personal Data Protection Act, 2023, you can ask what we hold about you, ask us to correct it, and ask us to erase it. Write to the contact below.</p>
-      <h2>Contact for queries and grievances</h2>
-      <p>{company.grievanceContact || '[Contact person for queries and grievances: Amit to confirm]'}. {company.email || '[Email: to confirm]'}</p>
-      <p class="small">Last updated: {company.lastUpdated}</p>
+      <p class="lead-text">[PRIVACY POLICY TEXT: supplied by the founder]</p>
     </div>
   </section>
 </Base>

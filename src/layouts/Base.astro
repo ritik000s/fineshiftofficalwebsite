@@ -3,7 +3,7 @@ import '@fontsource-variable/archivo';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import Dock from '../components/Dock.astro';
+
 import { company } from '../data/site';
 
 interface Props {
@@ -28,11 +28,9 @@ const organisation = {
   legalName: company.legalName,
   url: origin,
   logo: `${origin}/fineshift-logo.png`,
-  description:
-    'Fineshift Software is an AI services company in Pune, India, founded in 2022. We help manufacturers that build to order get from order to cash in fewer days.',
+  description: 'Fineshift Software Pvt Ltd, Pune. Since 2022.',
   foundingDate: String(company.founded),
   address: { '@type': 'PostalAddress', addressLocality: company.city, addressCountry: 'IN' },
-  // sameAs: added only when Amit confirms each profile.
 };
 const website = {
   '@context': 'https://schema.org',
@@ -90,7 +88,7 @@ const jsonld = [organisation, website, ...(breadcrumbs ? [breadcrumbs] : []), ..
       <slot />
     </main>
     <Footer />
-    <Dock />
+
     <script>
       import '../scripts/site';
     </script>

@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fineshift.com/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://fineshift.com/order-to-cash/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://fineshift.com/how-we-start/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://fineshift.com/cash-x-ray/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://fineshift.com/security/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://fineshift.com/about/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://fineshift.com/about/engineering-backbone/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://fineshift.com/contact/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://fineshift.com/privacy/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://fineshift.com/terms/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://fineshift.com/cookies/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://fineshift.com/</loc></url>
+  <url><loc>https://fineshift.com/plant-vision-ai/</loc></url>
+  <url><loc>https://fineshift.com/use-cases/</loc></url>
+  <url><loc>https://fineshift.com/how-it-runs/</loc></url>
+  <url><loc>https://fineshift.com/how-we-work/</loc></url>
+  <url><loc>https://fineshift.com/company/</loc></url>
+  <url><loc>https://fineshift.com/contact/</loc></url>
+  <url><loc>https://fineshift.com/software-devsecops/</loc></url>
+  <url><loc>https://fineshift.com/privacy/</loc></url>
 </urlset>

@@ -2,51 +2,37 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import LeadForm from '../../components/LeadForm.astro';
-import { company, callLink, whatsappLink } from '../../data/site';
-
-const crumbs = [{ name: 'Contact', path: '/contact/' }];
+import { company } from '../../data/site';
 ---
 
 <Base
-  title="Contact | Fineshift"
-  description="Tell us where your orders wait. Reach Fineshift in Pune by form, WhatsApp or phone. Existing IT services customers are welcome to write too."
-  crumbs={crumbs}
+  title="Contact | Send photos for a free check | Fineshift"
+  description="Send photos or a short video of one station. Fineshift replies with what a camera can and cannot tell you there. The check is free."
+  crumbs={[{ name: 'Contact', path: '/contact/' }]}
 >
   <PageHero
-    eyebrow="Contact"
-    title="Tell us where your orders wait."
-    lead="Pick the one that fits. A 20-minute call is the usual next step after your Cash X-ray, or the first step if your company has no public numbers."
-    crumbs={crumbs}
-  >
-    <a class="btn btn-primary" href="/cash-x-ray/">Get your company's Cash X-ray</a>
-  </PageHero>
+    title="Send us photos of one station."
+    lead="Tell us what you want to know about it. We reply within one working day."
+    crumbs={[{ name: 'Contact', path: '/contact/' }]}
+  />
 
-  <section class="sec">
+  <section class="sec" aria-labelledby="form-title">
     <div class="wrap grid-2" style="align-items: start">
-      <div class="rv stack">
-        <article class="panel">
-          <h2 style="font-size: 22px; margin-bottom: 14px">Write to us</h2>
-          <p class="muted">Use the form. Someone from Fineshift replies within one working day. <span class="tag">Reply time: Amit to confirm</span></p>
-        </article>
-        <article class="panel">
-          <h2 style="font-size: 22px; margin-bottom: 14px">WhatsApp or call</h2>
-          <p class="muted">
-            {company.whatsapp ? <a class="link" href={whatsappLink}>WhatsApp us</a> : <span>[WhatsApp: number to confirm]</span>}
-            ·
-            {company.phone ? <a class="link" href={callLink}>Call us</a> : <span>[Phone: number to confirm]</span>}
-          </p>
-        </article>
-        <article class="panel">
-          <h2 style="font-size: 22px; margin-bottom: 14px">Where we are</h2>
-          <p class="muted">{company.legalName}, Pune, India.</p>
-          <p class="small muted" style="margin-top: 10px">
-            Existing customers of our IT services: write here and say so. Your current support does not change.
-          </p>
-        </article>
-      </div>
       <div class="rv">
-        <LeadForm kind="contact" />
+        <h2 id="form-title" class="sr-only">Enquiry form</h2>
+        <LeadForm />
       </div>
+      <aside class="rv side-contact" aria-label="Contact details">
+        <p>Pune, India</p>
+        <p><a href="tel:+917758952973">+91 77589 52973</a></p>
+        <p><a href="mailto:contact@fineshift.com">contact@fineshift.com</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec-tight dark" aria-labelledby="dark-title">
+    <div class="wrap">
+      <p class="dark-band-line" id="dark-title">What you send is used only to answer your enquiry.</p>
     </div>
   </section>
 </Base>
