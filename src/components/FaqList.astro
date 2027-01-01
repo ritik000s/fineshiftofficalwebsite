@@ -13,7 +13,6 @@ const { id = 'faq' } = Astro.props;
         <summary>{item.q}</summary>
         <p>
           {item.a}
-          {item.founder && <span class="flag"> [FOUNDER: {item.founder}]</span>}
         </p>
       </details>
     ))

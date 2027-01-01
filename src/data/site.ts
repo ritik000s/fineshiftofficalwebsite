@@ -133,12 +133,10 @@ export const faq = [
   {
     q: 'How long does a first station take?',
     a: 'The planning figure is 16 to 20 weeks, including the trial.',
-    founder: 'Confirm the stated range before launch.',
   },
   {
     q: 'How is it priced?',
     a: 'A one-time set-up fee and a yearly support contract with written contents. You buy the cameras and PC directly. You get a fixed quote after the feasibility check.',
-    founder: 'Approve the pricing structure before launch.',
   },
   {
     q: 'Who owns the hardware and data?',

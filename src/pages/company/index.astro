@@ -8,10 +8,6 @@ import { customerLine } from '../../data/site';
 
 const crumbs = [{ name: 'Company', path: '/company/' }];
 const skills = ['Vision AI', 'Cameras and optics', 'Lighting', 'Machine signals', 'Edge and platform', 'Data engineering', 'SAP and MES integration', 'Security and delivery'];
-const leaders = [
-  { role: 'Founder', name: '[FOUNDER NAME]' },
-  { role: 'Project lead', name: '[PROJECT LEAD NAME]' },
-];
 ---
 
 <Base
@@ -39,26 +35,6 @@ const leaders = [
         <p>{customerLine}</p>
       </div>
       <div class="rv" style="margin-top: 48px"><NamesStrip cols={4} /></div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="leaders-title">
-    <div class="wrap">
-      <div class="head rv">
-        <h2 id="leaders-title">Leadership</h2>
-        <p>Named people, accountable for the work. <span class="flag">[FOUNDER: names, photos and one line each]</span></p>
-      </div>
-      <div class="cards-3 rv">
-        {
-          leaders.map((l) => (
-            <article class="case-card person-card">
-              <div class="person-photo" aria-hidden="true">[PHOTO]</div>
-              <h3>{l.name}</h3>
-              <p>{l.role}</p>
-            </article>
-          ))
-        }
-      </div>
     </div>
   </section>
 
