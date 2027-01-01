@@ -61,20 +61,16 @@ const rows = [
     )
   }
 
-  <section class="sec" aria-labelledby="limits-title">
-    <div class="wrap grid-2">
-      <div class="rv"><h2 id="limits-title">What this will not tell you</h2></div>
-      <div class="rv">
-        {
-          u.limit ? (
-            <p class="lead-text">{u.limit}</p>
-          ) : (
-            <p class="lead-text flag">[FOUNDER: one honest limits line for this use case, to be supplied]</p>
-          )
-        }
-      </div>
-    </div>
-  </section>
+  {
+    u.limit && (
+      <section class="sec" aria-labelledby="limits-title">
+        <div class="wrap grid-2">
+          <div class="rv"><h2 id="limits-title">What this will not tell you</h2></div>
+          <div class="rv"><p class="lead-text">{u.limit}</p></div>
+        </div>
+      </section>
+    )
+  }
 
   <section class="sec bg-2" aria-labelledby="fits-title">
     <div class="wrap">
